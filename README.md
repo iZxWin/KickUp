@@ -62,7 +62,7 @@ Open the `server` and `client` in separate VSCode workspaces or open the combine
 
 ### Purpose
 
-2-5 sentences describing what the system does
+Our system is a web-based platform for booking football pitches. Users can browse available pitches with details such as name, location, price, and availability, then easily book and pay online through an integrated payment system. Pitch owners can manage their listings, update availability, and track bookings. The platform aims to simplify and digitalize the process of finding and reserving football pitches for individuals and teams.
 
 ### Pages
 
