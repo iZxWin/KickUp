@@ -62,16 +62,21 @@ Open the `server` and `client` in separate VSCode workspaces or open the combine
 
 ### Purpose
 
-2-5 sentences describing what the system does
+Our system is a web-based platform for booking football pitches. Users can browse available pitches with details such as name, location, price, and availability, then easily book and pay online through an integrated payment system. Pitch owners can manage their listings, update availability, and track bookings. The platform aims to simplify and digitalize the process of finding and reserving football pitches for individuals and teams.
 
 ### Pages
 
-* Home: 1-3 sentences describing what the page displays and what a user can do
-* Shopping cart: ...
+* Authentication: allows users to create an account or log in, to access bookings, payments and profiles.  
+* Home: in this page, users are able to see an overview of the system. This page shows the available pitches, current deals, booking and profile settings.  
+* Find a Pitch: users can filter and search for football pitches based on several categories. For instance: location, price or date of availability. Each listing shows pitch details like name, address, availability and cost.
+* Booking: the booking page is displayed after a user has chosen a specific pitch. Users can pick their preferred time slots and confirm their booking. On confirm, users will be redirected to the "Payment" page.
+* My Bookings: users can see upcoming and past bookings with details (date, time, pitch, price, status). Additionally, they can take these actions: view, cancel, reschedule, download receipt.
+* Payment: this page offers users the ability to securely complete their booking payments. It displays total cost to be paid, allows users to pick one of the accepted payment options and shows a confirmation once the payment has gone through successfully.
+* Profile Settings: this page gives users the control over their account and booking history. Users can update their personal information, notifications settings, manage payment preferences and saved cards.
 
 ### Entity-Relationship (ER) Diagram
 
-![ER Diagram](./images/er_diagram.png)
+![ER Diagram](./images/ER_diagram_web_development.png)
 
 ## Teaser (MS3)
 
