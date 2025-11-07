@@ -76,7 +76,7 @@ Our system is a web-based platform for booking football pitches. Users can brows
 
 ### Entity-Relationship (ER) Diagram
 
-![ER Diagram](./images/ER_diagram_web_development.png)
+![ER Diagram](./images/ER_Diagram.png)
 
 ## Teaser (MS3)
 
