@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 
 const fieldSchema = new mongoose.Schema({
+  id_field: { type: Number, unique: true }, // incremental ID
   location: { type: String, required: true },
   type: { 
     type: String, 

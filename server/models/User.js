@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
-  id_user: { type: Number, unique: true }, // ID estilo SQL
+  id_user: { type: Number, unique: true }, // incremental ID
   role: { type: String, enum: ["admin", "customer"], default: "customer" },
   first_name: { type: String, required: true },
   last_name: { type: String, required: true },
