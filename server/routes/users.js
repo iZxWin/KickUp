@@ -7,14 +7,19 @@ router.post("/register", async (req, res) => {
   try {
     const { first_name, last_name, email, password } = req.body;
 
-    // Verificar si el usuario ya existe
+    // Verify if the user already exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res.status(400).json({ message: "Email already registered" });
     }
 
-    // Create new user 
+    // Generate incremental id_user 
+    const lastUser = await User.findOne().sort({ id_user: -1 });
+    const nextId = lastUser ? lastUser.id_user + 1 : 1;
+
+    // Create new user
     const newUser = new User({
+      id_user: nextId,
       first_name,
       last_name,
       email,
@@ -22,23 +27,30 @@ router.post("/register", async (req, res) => {
     });
 
     await newUser.save();
-    res.status(201).json({ message: "User registered successfully", user: newUser });
+    res.status(201).json({
+      message: "User registered successfully",
+      user: {
+        id_user: newUser.id_user,
+        first_name: newUser.first_name,
+        last_name: newUser.last_name,
+        email: newUser.email,
+        role: newUser.role
+      }
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Error registering user" });
   }
 });
 
-// LOGIN 
+// LOGIN
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // search user by email
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
 
-    // Compare password directly
     if (user.password !== password) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
@@ -46,7 +58,7 @@ router.post("/login", async (req, res) => {
     res.status(200).json({
       message: "Login successful",
       user: {
-        id: user._id,
+        id_user: user.id_user,
         first_name: user.first_name,
         last_name: user.last_name,
         email: user.email,
