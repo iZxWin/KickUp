@@ -71,4 +71,66 @@ router.post("/login", async (req, res) => {
   }
 });
 
+// Get all users
+router.get("/", async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json(users);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error fetching users" });
+  }
+});
+
+// Get a user by ID
+router.get("/:id", async (req, res) => {
+  try {
+    const user = await User.findOne({ id_user: req.params.id });
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.json(user);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error fetching user" });
+  }
+});
+
+// Update a user by ID
+router.put("/:id", async (req, res) => {
+  try {
+    const user = await User.findOneAndUpdate(
+      { id_user: req.params.id },
+      req.body,
+      { new: true }
+    );
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.json(user);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error updating user" });
+  }
+});
+
+// Delete a user by ID
+router.delete("/:id", async (req, res) => {
+  try {
+    const user = await User.findOneAndDelete({ id_user: req.params.id });
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.json({ message: "User deleted successfully" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error deleting user" });
+  }
+});
+
+// Delete all users
+router.delete("/", async (req, res) => {
+  try {
+    await User.deleteMany();
+    res.json({ message: "All users deleted successfully" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error deleting users" });
+  }
+});
+
 module.exports = router;
