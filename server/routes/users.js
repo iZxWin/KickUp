@@ -110,6 +110,22 @@ router.put("/:id", async (req, res) => {
   }
 });
 
+// Patch a user by ID
+router.patch("/:id", async (req, res) => {
+  try {
+    const user = await User.findOneAndUpdate(
+      { id_user: req.params.id },
+      { $set: req.body },
+      { new: true }
+    );
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.json(user);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error patching user" });
+  }
+});
+
 // Delete a user by ID
 router.delete("/:id", async (req, res) => {
   try {

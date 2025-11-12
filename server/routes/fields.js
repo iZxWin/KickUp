@@ -64,6 +64,22 @@ router.put("/:id", async (req, res) => {
   }
 });
 
+// Patch a field by ID
+router.patch("/:id", async (req, res) => {
+  try {
+    const field = await Field.findOneAndUpdate(
+      { id_field: req.params.id },
+      { $set: req.body },
+      { new: true }
+    );
+    if (!field) return res.status(404).json({ message: "Field not found" });
+    res.json(field);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error updating field" });
+  }
+});
+
 // delete a field by ID
 router.delete("/:id", async (req, res) => {
   try {
