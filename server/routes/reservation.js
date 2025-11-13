@@ -27,5 +27,16 @@ router.post("/", async (req, res) => {
 	}
 });
 
+// get all reservations
+router.get("/", async (req, res) => {
+	try {
+		const reservations = await Reservation.find();
+		res.json(reservations);
+	} catch (err) {
+		console.error(err);
+		res.status(500).json({ message: "Error fetching reservations" });
+	}
+});
+
 
 module.exports = router;
