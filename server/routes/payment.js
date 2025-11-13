@@ -1,10 +1,18 @@
 const express = require("express");
 const router = express.Router();
 const Payment = require("../models/Payment");
+const Reservation = require("../models/Reservation");
 
 // create new payment
 router.post("/pay", async (req, res) => {
     try{
+        
+        // Validation if reservation exists
+        const reservationExists = await Reservation.findOne({ id_reservation: req.body.id_reservation });
+        if (!reservationExists) {
+            return res.status(400).json({ message: "Reservation not found" });
+        }
+        
         // Generate incremental id_payment
         const lastPayment = await Payment.findOne().sort({id_payment: -1});
         const nextid = lastPayment ? lastPayment.id_payment + 1: 1;
@@ -47,3 +55,4 @@ router.get("/:id", async (req, res) => {
   }
 });
 
+module.exports = router;

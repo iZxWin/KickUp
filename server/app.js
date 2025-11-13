@@ -48,6 +48,10 @@ app.use('/api/fields', fieldRoutes);
 var reservationRoutes = require('./routes/reservation');
 app.use('/api/reservations', reservationRoutes);
 
+// API routes for Payment
+var paymentRoutes = require('./routes/payment');
+app.use('/api/payment', paymentRoutes);
+
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use('/api/*', function (req, res) {
     res.status(404).json({ 'message': 'Not Found' });
