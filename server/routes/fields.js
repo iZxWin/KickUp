@@ -1,6 +1,8 @@
 const express = require("express");
 const router = express.Router();
+const User = require("../models/User");
 const Field = require("../models/Field");
+const Reservation = require("../models/Reservation");
 
 // create a new field
 router.post("/", async (req, res) => {
@@ -102,5 +104,123 @@ router.delete("/", async (req, res) => {
     res.status(500).json({ message: "Error deleting fields" });
   }
 });
+
+// Get all reservations for a specific field
+router.get("/:field_id/reservations", async (req, res) => {
+  try {
+  
+    const fieldId = parseInt(req.params.field_id);
+    const reservations = await Reservation.find({ id_field: fieldId });
+
+    res.json(reservations);
+  } catch (err) {
+    console.error("Error getting reservations:", err);
+    res.status(500).json({ message: "Error getting reservations" });
+  }
+});
+
+// Create a new reservation for a specific field putting the field ID in the URL
+router.post("/:field_id/reservations", async (req, res) => {
+  try {
+    const fieldId = parseInt(req.params.field_id);
+    const { id_user, date, start_time, finish_time, total_amount } = req.body;
+
+    // check if field exists
+    const field = await Field.findOne({ id_field: fieldId });
+    if (!field) {
+      return res.status(404).json({ message: "Field not found" });
+    }
+    
+    // check if user exists
+    const user = await User.findOne({ id_user });
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // Check for scheduling conflicts
+    const conflict = await Reservation.findOne({
+      id_field: fieldId,
+      date,
+      $or: [
+        { start_time: { $lt: finish_time }, finish_time: { $gt: start_time } }
+      ]
+    });
+
+    if (conflict) {
+      return res.status(409).json({ message: "Field not available" });
+    }
+
+    // Generate incremental ID for reservation
+    const last = await Reservation.findOne().sort({ id_reservation: -1 });
+    const nextId = last ? last.id_reservation + 1 : 1;
+
+    const newReservation = new Reservation({
+      id_reservation: nextId,
+      id_field: fieldId,
+      id_user,
+      date,
+      start_time,
+      finish_time,
+      total_amount
+    });
+
+    await newReservation.save();
+    res.status(201).json(newReservation);
+  } catch (err) {
+    res.status(500).json({ message: "Error creating reservation" });
+  }
+});
+
+// Get a specific reservation for a specific field
+router.get("/:field_id/reservations/:reservation_id", async (req, res) => {
+  try {
+    const fieldId = Number(req.params.field_id);
+    const reservationId = Number(req.params.reservation_id);
+
+    // Verify if the field exists
+    const field = await Field.findOne({ id_field: fieldId });
+    if (!field) return res.status(404).json({ message: "Field not found" });
+
+    // Verify if the reservation exists
+    const reservation = await Reservation.findOne({
+      id_field: fieldId,
+      id_reservation: reservationId
+    });
+
+    if (!reservation) return res.status(404).json({ message: "Reservation not found" });
+
+    res.json(reservation);
+  } catch (err) {
+    console.error("Error getting reservation:", err);
+    res.status(500).json({ message: "Error getting reservation" });
+  }
+});
+
+// Delete a specific reservation for a specific field
+router.delete("/:field_id/reservations/:reservation_id", async (req, res) => {
+  try {
+    const fieldId = Number(req.params.field_id);
+    const reservationId = Number(req.params.reservation_id);
+
+    // Verify if the field exists
+    const field = await Field.findOne({ id_field: fieldId });
+    if (!field) return res.status(404).json({ message: "Field not found" });
+
+    // Verify if the reservation exists
+    const reservation = await Reservation.findOne({
+      id_field: fieldId,
+      id_reservation: reservationId
+    });
+    if (!reservation) return res.status(404).json({ message: "Reservation not found" });
+
+    // Delete the reservation
+    await Reservation.deleteOne({ id_field: fieldId, id_reservation: reservationId });
+    res.json({ message: "Reservation deleted" });
+  } catch (err) {
+    console.error("Error deleting reservation:", err);
+    res.status(500).json({ message: "Error deleting reservation" });
+  }
+});
+
 
 module.exports = router;

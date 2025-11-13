@@ -45,8 +45,14 @@ var fieldRoutes = require('./routes/fields');
 app.use('/api/fields', fieldRoutes);
 
 // API routes for Reservation
-var reservationRoutes = require('./routes/reservation');
+
+var reservationRoutes = require('./routes/reservations');
 app.use('/api/reservations', reservationRoutes);
+
+// API routes for Payment
+
+var paymentRoutes = require('./routes/payments');
+app.use('/api/payments', paymentRoutes);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use('/api/*', function (req, res) {
