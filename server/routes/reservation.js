@@ -77,5 +77,29 @@ router.patch("/:id", async (req, res) => {
 	}
 });
 
+// delete a reservation by ID
+router.delete("/:id", async (req, res) => {
+	try {
+		const id = parseInt(req.params.id, 10);
+		const reservation = await Reservation.findOneAndDelete({ id_reservation: id });
+		if (!reservation) return res.status(404).json({ message: "Reservation not found" });
+		res.json({ message: "Reservation deleted successfully" });
+	} catch (err) {
+		console.error(err);
+		res.status(500).json({ message: "Error deleting reservation" });
+	}
+});
+
+// delete all reservations
+router.delete("/", async (req, res) => {
+	try {
+		await Reservation.deleteMany({});
+		res.json({ message: "All reservations deleted successfully" });
+	} catch (err) {
+		console.error(err);
+		res.status(500).json({ message: "Error deleting reservations" });
+	}
+});
+
 
 module.exports = router;
