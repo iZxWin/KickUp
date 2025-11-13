@@ -24,4 +24,26 @@ router.post("/pay", async (req, res) => {
     }
 });
 
+// get all payments
+router.get("/", async (req, res) => {
+  try {
+    const payments = await Payment.find();
+    res.json(payments);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error fetching payments" });
+  }
+});
+
+// get a payment by ID
+router.get("/:id", async (req, res) => {
+  try {
+    const payment = await Payment.findOne({ id_payment: req.params.id });
+    if (!payment) return res.status(404).json({ message: "Payment not found" });
+    res.json(payment);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error fetching Pyament" });
+  }
+});
 
