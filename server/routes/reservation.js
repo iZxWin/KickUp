@@ -51,4 +51,31 @@ router.get("/:id", async (req, res) => {
 	}
 });
 
+// update a reservation (PUT)
+router.put("/:id", async (req, res) => {
+	try {
+		const id = parseInt(req.params.id, 10);
+		const reservation = await Reservation.findOneAndUpdate({ id_reservation: id }, req.body, { new: true });
+		if (!reservation) return res.status(404).json({ message: "Reservation not found" });
+		res.json(reservation);
+	} catch (err) {
+		console.error(err);
+		res.status(500).json({ message: "Error updating reservation" });
+	}
+});
+
+// patch a reservation (partial update)
+router.patch("/:id", async (req, res) => {
+	try {
+		const id = parseInt(req.params.id, 10);
+		const reservation = await Reservation.findOneAndUpdate({ id_reservation: id }, { $set: req.body }, { new: true });
+		if (!reservation) return res.status(404).json({ message: "Reservation not found" });
+		res.json(reservation);
+	} catch (err) {
+		console.error(err);
+		res.status(500).json({ message: "Error updating reservation" });
+	}
+});
+
+
 module.exports = router;
