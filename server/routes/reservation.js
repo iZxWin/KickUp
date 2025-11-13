@@ -1,10 +1,45 @@
 const express = require("express");
 const router = express.Router();
 const Reservation = require("../models/Reservation");
+const User = require("../models/User");
+const Field = require("../models/Field");
 
 // create a new reservation
 router.post("/", async (req, res) => {
 	try {
+		// Validation 1: Check if user exists
+		const userExists = await User.findOne({ id_user: req.body.id_user });
+		if (!userExists) {
+			return res.status(400).json({ message: "User not found" });
+		}
+
+		// Validation 2: Check if field exists
+		const fieldExists = await Field.findOne({ id_field: req.body.id_field });
+		if (!fieldExists) {
+			return res.status(400).json({ message: "Field not found" });
+		}
+
+		// Validation 3: Check for booking conflicts (same field, date, and overlapping time)
+		const conflict = await Reservation.findOne({
+			id_field: req.body.id_field,
+			date: req.body.date,
+			$or: [ // this is a mongoDB OR query that returns at least one of the conditions is true
+
+				// New booking starts during an existing booking - example: Existing: 2pm-4pm, New: 3pm-5pm
+                // $lte mean ≤ and $gt mean >
+                { start_time: { $lte: req.body.start_time }, finish_time: { $gt: req.body.start_time } },
+				
+                // New booking ends during an existing booking - Example: Existing: 3pm-5pm, New: 2pm-4pm
+				{ start_time: { $lt: req.body.finish_time }, finish_time: { $gte: req.body.finish_time } },
+				
+                // New booking completely surrounds an existing booking - Example: Existing: 3pm-4pm, New: 2pm-5pm
+				{ start_time: { $gte: req.body.start_time }, finish_time: { $lte: req.body.finish_time } }
+			]
+		});
+		if (conflict) {
+			return res.status(409).json({ message: "Field is already booked for this time slot" });
+		}
+
 		// Generate incremental id_reservation
 		const last = await Reservation.findOne().sort({ id_reservation: -1 });
 		const nextId = last ? last.id_reservation + 1 : 1;
