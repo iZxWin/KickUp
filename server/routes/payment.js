@@ -1,0 +1,27 @@
+const express = require("express");
+const router = express.Router();
+const Payment = require("../models/Payment");
+
+// create new payment
+router.post("/pay", async (req, res) => {
+    try{
+        // Generate incremental id_payment
+        const lastPayment = await Payment.findOne().sort({id_payment: -1});
+        const nextid = lastPayment ? lastPayment.id_payment + 1: 1;
+
+        const payment = new Payment({
+            id_payment : nextid,
+            id_reservation : req.body.id_reservation,
+            amount : req.body.amount,
+            method : req.body.method
+        });
+
+        await payment.save();
+        res.status(201).json(payment);
+    } catch (err){
+        console.error(err);
+        res.status (500).json({message: "Error creating payment"});
+    }
+});
+
+
