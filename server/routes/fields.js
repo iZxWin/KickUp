@@ -3,16 +3,15 @@ const router = express.Router();
 const fieldsController = require("../controllers/fieldsController");
 
 // routes
-router.post("/", fieldsController.createField);
-router.get("/", fieldsController.getAllFields);
-router.get("/:id", fieldsController.getFieldById);
-router.put("/:id", fieldsController.updateField);
-router.patch("/:id", fieldsController.patchField);
-router.delete("/:id", fieldsController.deleteField);
-router.delete("/", fieldsController.deleteAllFields);
-router.get("/:field_id/reservations", fieldsController.getReservationsForField);
-router.post("/:field_id/reservations", fieldsController.createReservationForField);
-router.get("/:field_id/reservations/:reservation_id", fieldsController.getReservationForField);
-router.delete("/:field_id/reservations/:reservation_id", fieldsController.deleteReservationForField);
-
+router.post("/fields", fieldsController.createField);
+router.get("/fields", fieldsController.getAllFields);
+router.get("/fields/:id", fieldsController.getFieldById);
+router.put("/fields/:id", fieldsController.updateField);
+router.patch("/fields/:id", fieldsController.patchField);
+router.delete("/fields/:id", fieldsController.deleteField);
+router.delete("/fields", fieldsController.deleteAllFields);
+router.get("/fields/:field_id/reservations", fieldsController.getReservationsForField);
+router.post("/fields/:field_id/reservations", fieldsController.createReservationForField);
+router.get("/fields/:field_id/reservations/:reservation_id", fieldsController.getReservationForField);
+router.delete("/fields/:field_id/reservations/:reservation_id", fieldsController.deleteReservationForField);
 module.exports = router;

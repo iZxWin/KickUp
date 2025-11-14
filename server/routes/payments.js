@@ -3,8 +3,8 @@ const router = express.Router();
 const paymentsController = require("../controllers/paymentsController");
 
 // routes
-router.post("/", paymentsController.createPayment);
-router.get("/", paymentsController.getAllPayments);
-router.get("/:id", paymentsController.getPaymentById);
+router.post("/payments/pay", paymentsController.createPayment);
+router.get("/payments", paymentsController.getAllPayments);
+router.get("/payments/:id", paymentsController.getPaymentById);
 
 module.exports = router;

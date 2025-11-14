@@ -3,12 +3,12 @@ const router = express.Router();
 const reservationsController = require("../controllers/reservationsController");
 
 // routes
-router.post("/", reservationsController.createReservation);
-router.get("/", reservationsController.getAllReservations);
-router.get("/:id", reservationsController.getReservationById);
-router.put("/:id", reservationsController.updateReservation);
-router.patch("/:id", reservationsController.patchReservation);
-router.delete("/:id", reservationsController.deleteReservation);
-router.delete("/", reservationsController.deleteAllReservations);
+router.post("/reservations", reservationsController.createReservation);
+router.get("/reservations", reservationsController.getAllReservations);
+router.get("/reservations/:id", reservationsController.getReservationById);
+router.put("/reservations/:id", reservationsController.updateReservation);
+router.patch("/reservations/:id", reservationsController.patchReservation);
+router.delete("/reservations/:id", reservationsController.deleteReservation);
+router.delete("/reservations", reservationsController.deleteAllReservations);
 
 module.exports = router;

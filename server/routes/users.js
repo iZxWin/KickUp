@@ -3,13 +3,13 @@ const router = express.Router();
 const usersController = require("../controllers/usersController");
 
 // routes
-router.post("/register", usersController.registerUser);
-router.post("/login", usersController.loginUser);
-router.get("/", usersController.getAllUsers);
-router.get("/:id", usersController.getUserById);
-router.put("/:id", usersController.updateUser);
-router.patch("/:id", usersController.patchUser);
-router.delete("/:id", usersController.deleteUser);
-router.delete("/", usersController.deleteAllUsers);
+router.post("/users/register", usersController.registerUser);
+router.post("/users/login", usersController.loginUser);
+router.get("/users", usersController.getAllUsers);
+router.get("/users/:id", usersController.getUserById);
+router.put("/users/:id", usersController.updateUser);
+router.patch("/users/:id", usersController.patchUser);
+router.delete("/users/:id", usersController.deleteUser);
+router.delete("/users", usersController.deleteAllUsers);
 
 module.exports = router;
