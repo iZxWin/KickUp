@@ -3,7 +3,7 @@ const router = express.Router();
 const User = require("../models/User");
 
 // REGISTER 
-router.post("/register", async (req, res) => {
+router.post("/users/register", async (req, res) => {
   try {
     const { first_name, last_name, email, password } = req.body;
 
@@ -44,7 +44,7 @@ router.post("/register", async (req, res) => {
 });
 
 // LOGIN
-router.post("/login", async (req, res) => {
+router.post("/users/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -72,7 +72,7 @@ router.post("/login", async (req, res) => {
 });
 
 // Get all users
-router.get("/", async (req, res) => {
+router.get("/users", async (req, res) => {
   try {
     const users = await User.find();
     res.json(users);
@@ -83,7 +83,7 @@ router.get("/", async (req, res) => {
 });
 
 // Get a user by ID
-router.get("/:id", async (req, res) => {
+router.get("/users/:id", async (req, res) => {
   try {
     const user = await User.findOne({ id_user: req.params.id });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -95,7 +95,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // Update a user by ID
-router.put("/:id", async (req, res) => {
+router.put("/users/:id", async (req, res) => {
   try {
     const user = await User.findOneAndUpdate(
       { id_user: req.params.id },
@@ -111,7 +111,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // Patch a user by ID
-router.patch("/:id", async (req, res) => {
+router.patch("/users/:id", async (req, res) => {
   try {
     const user = await User.findOneAndUpdate(
       { id_user: req.params.id },
@@ -127,7 +127,7 @@ router.patch("/:id", async (req, res) => {
 });
 
 // Delete a user by ID
-router.delete("/:id", async (req, res) => {
+router.delete("/users/:id", async (req, res) => {
   try {
     const user = await User.findOneAndDelete({ id_user: req.params.id });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -139,7 +139,7 @@ router.delete("/:id", async (req, res) => {
 });
 
 // Delete all users
-router.delete("/", async (req, res) => {
+router.delete("/users", async (req, res) => {
   try {
     await User.deleteMany();
     res.json({ message: "All users deleted successfully" });

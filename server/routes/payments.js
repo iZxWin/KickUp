@@ -4,7 +4,7 @@ const Payment = require("../models/Payment");
 const Reservation = require("../models/Reservation");
 
 // create new payment
-router.post("/pay", async (req, res) => {
+router.post("/payments/pay", async (req, res) => {
     try{
         
         // Validation if reservation exists
@@ -33,7 +33,7 @@ router.post("/pay", async (req, res) => {
 });
 
 // get all payments
-router.get("/", async (req, res) => {
+router.get("/payments", async (req, res) => {
   try {
     const payments = await Payment.find();
     res.json(payments);
@@ -44,7 +44,7 @@ router.get("/", async (req, res) => {
 });
 
 // get a payment by ID
-router.get("/:id", async (req, res) => {
+router.get("/payments/:id", async (req, res) => {
   try {
     const payment = await Payment.findOne({ id_payment: req.params.id });
     if (!payment) return res.status(404).json({ message: "Payment not found" });

@@ -37,22 +37,22 @@ app.get('/api', function(req, res) {
 // API routes for User
 
 var userRoutes = require('./routes/users');
-app.use('/api/users', userRoutes);
+app.use('/api', userRoutes);
 
 // API routes for Field
 
 var fieldRoutes = require('./routes/fields');
-app.use('/api/fields', fieldRoutes);
+app.use('/api', fieldRoutes);
 
 // API routes for Reservation
 
 var reservationRoutes = require('./routes/reservations');
-app.use('/api/reservations', reservationRoutes);
+app.use('/api', reservationRoutes);
 
 // API routes for Payment
 
 var paymentRoutes = require('./routes/payments');
-app.use('/api/payments', paymentRoutes);
+app.use('/api', paymentRoutes);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use('/api/*', function (req, res) {

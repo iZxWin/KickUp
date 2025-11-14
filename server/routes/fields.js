@@ -5,7 +5,7 @@ const Field = require("../models/Field");
 const Reservation = require("../models/Reservation");
 
 // create a new field
-router.post("/", async (req, res) => {
+router.post("/fields", async (req, res) => {
   try {
     // Generate incremental id_field
     const lastField = await Field.findOne().sort({ id_field: -1 });
@@ -28,7 +28,7 @@ router.post("/", async (req, res) => {
 });
 
 // get all fields
-router.get("/", async (req, res) => {
+router.get("/fields", async (req, res) => {
   try {
     const fields = await Field.find();
     res.json(fields);
@@ -39,7 +39,7 @@ router.get("/", async (req, res) => {
 });
 
 // get a field by ID
-router.get("/:id", async (req, res) => {
+router.get("/fields/:id", async (req, res) => {
   try {
     const field = await Field.findOne({ id_field: req.params.id });
     if (!field) return res.status(404).json({ message: "Field not found" });
@@ -51,7 +51,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // update a field
-router.put("/:id", async (req, res) => {
+router.put("/fields/:id", async (req, res) => {
   try {
     const field = await Field.findOneAndUpdate(
       { id_field: req.params.id },
@@ -67,7 +67,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // Patch a field by ID
-router.patch("/:id", async (req, res) => {
+router.patch("/fields/:id", async (req, res) => {
   try {
     const field = await Field.findOneAndUpdate(
       { id_field: req.params.id },
@@ -83,7 +83,7 @@ router.patch("/:id", async (req, res) => {
 });
 
 // delete a field by ID
-router.delete("/:id", async (req, res) => {
+router.delete("/fields/:id", async (req, res) => {
   try {
     const field = await Field.findOneAndDelete({ id_field: req.params.id });
     if (!field) return res.status(404).json({ message: "Field not found" });
@@ -95,7 +95,7 @@ router.delete("/:id", async (req, res) => {
 });
 
 // delete all fields
-router.delete("/", async (req, res) => {
+router.delete("/fields", async (req, res) => {
   try {
     await Field.deleteMany({});
     res.json({ message: "All fields deleted successfully" });
@@ -106,7 +106,7 @@ router.delete("/", async (req, res) => {
 });
 
 // Get all reservations for a specific field
-router.get("/:field_id/reservations", async (req, res) => {
+router.get("/fields/:field_id/reservations", async (req, res) => {
   try {
   
     const fieldId = parseInt(req.params.field_id);
@@ -120,7 +120,7 @@ router.get("/:field_id/reservations", async (req, res) => {
 });
 
 // Create a new reservation for a specific field putting the field ID in the URL
-router.post("/:field_id/reservations", async (req, res) => {
+router.post("/fields/:field_id/reservations", async (req, res) => {
   try {
     const fieldId = parseInt(req.params.field_id);
     const { id_user, date, start_time, finish_time, total_amount } = req.body;
@@ -172,7 +172,7 @@ router.post("/:field_id/reservations", async (req, res) => {
 });
 
 // Get a specific reservation for a specific field
-router.get("/:field_id/reservations/:reservation_id", async (req, res) => {
+router.get("/fields/:field_id/reservations/:reservation_id", async (req, res) => {
   try {
     const fieldId = Number(req.params.field_id);
     const reservationId = Number(req.params.reservation_id);
@@ -197,7 +197,7 @@ router.get("/:field_id/reservations/:reservation_id", async (req, res) => {
 });
 
 // Delete a specific reservation for a specific field
-router.delete("/:field_id/reservations/:reservation_id", async (req, res) => {
+router.delete("/fields/:field_id/reservations/:reservation_id", async (req, res) => {
   try {
     const fieldId = Number(req.params.field_id);
     const reservationId = Number(req.params.reservation_id);

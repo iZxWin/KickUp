@@ -5,7 +5,7 @@ const User = require("../models/User");
 const Field = require("../models/Field");
 
 // create a new reservation
-router.post("/", async (req, res) => {
+router.post("/reservations", async (req, res) => {
 	try {
 		// Validation 1: Check if user exists
 		const userExists = await User.findOne({ id_user: req.body.id_user });
@@ -63,7 +63,7 @@ router.post("/", async (req, res) => {
 });
 
 // get all reservations
-router.get("/", async (req, res) => {
+router.get("/reservations", async (req, res) => {
 	try {
 		const reservations = await Reservation.find();
 		res.json(reservations);
@@ -74,7 +74,7 @@ router.get("/", async (req, res) => {
 });
 
 // get a reservation by ID
-router.get("/:id", async (req, res) => {
+router.get("/reservations/:id", async (req, res) => {
 	try {
 		const id = parseInt(req.params.id, 10);
 		const reservation = await Reservation.findOne({ id_reservation: id });
@@ -87,7 +87,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // update a reservation (PUT)
-router.put("/:id", async (req, res) => {
+router.put("/reservations/:id", async (req, res) => {
 	try {
 		const id = parseInt(req.params.id, 10);
 		const reservation = await Reservation.findOneAndUpdate({ id_reservation: id }, req.body, { new: true });
@@ -100,7 +100,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // patch a reservation (partial update)
-router.patch("/:id", async (req, res) => {
+router.patch("/reservations/:id", async (req, res) => {
 	try {
 		const id = parseInt(req.params.id, 10);
 		const reservation = await Reservation.findOneAndUpdate({ id_reservation: id }, { $set: req.body }, { new: true });
@@ -113,7 +113,7 @@ router.patch("/:id", async (req, res) => {
 });
 
 // delete a reservation by ID
-router.delete("/:id", async (req, res) => {
+router.delete("/reservations/:id", async (req, res) => {
 	try {
 		const id = parseInt(req.params.id, 10);
 		const reservation = await Reservation.findOneAndDelete({ id_reservation: id });
@@ -126,7 +126,7 @@ router.delete("/:id", async (req, res) => {
 });
 
 // delete all reservations
-router.delete("/", async (req, res) => {
+router.delete("/reservations", async (req, res) => {
 	try {
 		await Reservation.deleteMany({});
 		res.json({ message: "All reservations deleted successfully" });
