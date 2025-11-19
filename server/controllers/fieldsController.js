@@ -29,7 +29,60 @@ exports.createField = async (req, res) => {
 // get all fields
 exports.getAllFields = async (req, res) => {
   try {
-    const fields = await Field.find();
+    // Build query filter from query parameters
+    const filter = {};
+
+    // Exact match filters
+    if (req.query.location) {
+      filter.location = req.query.location;
+    }
+    if (req.query.type) {
+      filter.type = req.query.type;
+    }
+    if (req.query.size) {
+      filter.size = req.query.size;
+    }
+
+    // Price filters (less than or equal, greater than or equal, exact)
+    if (req.query.base_price_lte || req.query.base_price_gte || req.query.base_price) {
+      filter.base_price = {};
+      if (req.query.base_price_lte) {
+        filter.base_price.$lte = parseFloat(req.query.base_price_lte);
+      }
+      if (req.query.base_price_gte) {
+        filter.base_price.$gte = parseFloat(req.query.base_price_gte);
+      }
+      if (req.query.base_price) {
+        filter.base_price = parseFloat(req.query.base_price);
+      }
+    }
+
+    // Building a sorting object
+    const sortVariable = {};
+    const allowedSortFields = ['id_field', 'location', 'type', 'size', 'base_price'];
+    let sortingAttribute;
+    let direction;
+    if (req.query.sort) {
+      
+      // Check if it starts with '-'
+      if (req.query.sort.startsWith("-")) {
+        // extracting which variable the user wants to sort
+        sortingAttribute = req.query.sort.slice(1);
+        direction = -1 ; //user wrote "-price" so wants desc. order
+      
+      } else {
+        sortingAttribute = req.query.sort;
+        direction = 1; //aka. the user wrote "price"
+      }
+
+      if (!allowedSortFields.includes(sortingAttribute)) {
+      return res.status(400).json({ message: "Error! The sorting variable does not exist."});
+      }
+
+      sortVariable[sortingAttribute] = direction; 
+    }
+    
+    const fields = (await Field.find(filter).sort(sortVariable));
     res.json(fields);
   } catch (err) {
     console.error(err);
