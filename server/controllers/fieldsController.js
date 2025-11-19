@@ -59,20 +59,29 @@ exports.getAllFields = async (req, res) => {
 
     // Building a sorting object
     const sortVariable = {};
+    const allowedSortFields = ['id_field', 'location', 'type', 'size', 'base_price'];
+    let sortingAttribute;
+    let direction;
     if (req.query.sort) {
       
       // Check if it starts with '-'
       if (req.query.sort.startsWith("-")) {
         // extracting which variable the user wants to sort
-        const sortingField = req.query.sort.slice(1);
-        sortVariable[sortingField] = -1 ; //user wrote "-price" so wants desc. order
+        sortingAttribute = req.query.sort.slice(1);
+        direction = -1 ; //user wrote "-price" so wants desc. order
       
       } else {
-        const sortingField = req.query.sort;
-        sortVariable[sortingField] = 1; //aka. the user wrote "price"
+        sortingAttribute = req.query.sort;
+        direction = 1; //aka. the user wrote "price"
       }
-    }
 
+      if (!allowedSortFields.includes(sortingAttribute)) {
+      return res.status(400).json({ message: "Error! The sorting variable does not exist."});
+      }
+
+      sortVariable[sortingAttribute] = direction; 
+    }
+    
     const fields = (await Field.find(filter).sort(sortVariable));
     res.json(fields);
   } catch (err) {
