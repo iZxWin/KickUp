@@ -57,7 +57,23 @@ exports.getAllFields = async (req, res) => {
       }
     }
 
-    const fields = await Field.find(filter);
+    // Building a sorting object
+    const sortVariable = {};
+    if (req.query.sort) {
+      
+      // Check if it starts with '-'
+      if (req.query.sort.startsWith("-")) {
+        // extracting which variable the user wants to sort
+        const sortingField = req.query.sort.slice(1);
+        sortVariable[sortingField] = -1 ; //user wrote "-price" so wants desc. order
+      
+      } else {
+        const sortingField = req.query.sort;
+        sortVariable[sortingField] = 1; //aka. the user wrote "price"
+      }
+    }
+
+    const fields = (await Field.find(filter).sort(sortVariable));
     res.json(fields);
   } catch (err) {
     console.error(err);
