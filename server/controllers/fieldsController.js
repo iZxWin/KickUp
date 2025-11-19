@@ -29,7 +29,35 @@ exports.createField = async (req, res) => {
 // get all fields
 exports.getAllFields = async (req, res) => {
   try {
-    const fields = await Field.find();
+    // Build query filter from query parameters
+    const filter = {};
+
+    // Exact match filters
+    if (req.query.location) {
+      filter.location = req.query.location;
+    }
+    if (req.query.type) {
+      filter.type = req.query.type;
+    }
+    if (req.query.size) {
+      filter.size = req.query.size;
+    }
+
+    // Price filters (less than or equal, greater than or equal, exact)
+    if (req.query.base_price_lte || req.query.base_price_gte || req.query.base_price) {
+      filter.base_price = {};
+      if (req.query.base_price_lte) {
+        filter.base_price.$lte = parseFloat(req.query.base_price_lte);
+      }
+      if (req.query.base_price_gte) {
+        filter.base_price.$gte = parseFloat(req.query.base_price_gte);
+      }
+      if (req.query.base_price) {
+        filter.base_price = parseFloat(req.query.base_price);
+      }
+    }
+
+    const fields = await Field.find(filter);
     res.json(fields);
   } catch (err) {
     console.error(err);
