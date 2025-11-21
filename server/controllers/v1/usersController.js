@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const User = require("../../models/User");
 
 // REGISTER 
 exports.registerUser = async (req, res) => {

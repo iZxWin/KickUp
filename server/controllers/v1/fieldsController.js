@@ -1,6 +1,6 @@
-const Field = require("../models/Field");
-const User = require("../models/User");
-const Reservation = require("../models/Reservation");
+const Field = require("../../models/Field");
+const User = require("../../models/User");
+const Reservation = require("../../models/Reservation");
 
 
 // create a new field

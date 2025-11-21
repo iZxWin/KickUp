@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const fieldsController = require("../controllers/fieldsController");
+const fieldsController = require("../../controllers/v1/fieldsController");
 
 // routes
 router.post("/fields", fieldsController.createField);

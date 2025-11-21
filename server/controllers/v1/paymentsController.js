@@ -1,5 +1,5 @@
-const Payment = require("../models/Payment");
-const Reservation = require("../models/Reservation");
+const Payment = require("../../models/Payment");
+const Reservation = require("../../models/Reservation");
 
 // create new payment
 exports.createPayment = async (req, res) => {

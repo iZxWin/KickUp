@@ -1,6 +1,6 @@
-const Reservation = require("../models/Reservation");
-const User = require("../models/User");
-const Field = require("../models/Field");
+const Reservation = require("../../models/Reservation");
+const User = require("../../models/User");
+const Field = require("../../models/Field");
 
 // create a new reservation
 exports.createReservation = async (req, res) => {
