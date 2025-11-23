@@ -77,6 +77,7 @@ exports.getReservationById = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOne({ id_reservation: id });
+        if (!id) return res.status(404).json({ message: "ID not found" });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
         
         // Build HATEOAS response
@@ -97,6 +98,7 @@ exports.updateReservation = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOneAndUpdate({ id_reservation: id }, req.body, { new: true });
+        if (!id) return res.status(404).json({ message: "ID not found" });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
         res.json(reservation);
     } catch (err) {
@@ -110,6 +112,7 @@ exports.patchReservation = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOneAndUpdate({ id_reservation: id }, { $set: req.body }, { new: true });
+        if (!id) return res.status(404).json({ message: "ID not found" });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
         res.json(reservation);
     } catch (err) {
@@ -123,6 +126,7 @@ exports.deleteReservation = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOneAndDelete({ id_reservation: id });
+        if (!id) return res.status(404).json({ message: "ID not found" });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
         res.json({ message: "Reservation deleted successfully" });
     } catch (err) {
