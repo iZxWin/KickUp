@@ -1,6 +1,7 @@
 const Reservation = require("../../models/Reservation");
 const User = require("../../models/User");
 const Field = require("../../models/Field");
+const { buildReservationLinks } = require("../../hateoas/buildReservationLinks");
 
 // create a new reservation
 exports.createReservation = async (req, res) => {
@@ -77,7 +78,14 @@ exports.getReservationById = async (req, res) => {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOne({ id_reservation: id });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
-        res.json(reservation);
+        
+        // Build HATEOAS response
+        const response = {
+            ...reservation.toObject(),
+            _links: buildReservationLinks(reservation)
+        };
+        
+        res.json(response);
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Error fetching reservation" });
