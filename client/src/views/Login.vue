@@ -1,20 +1,44 @@
 <template>
-  <div class="login-page">
-    <h2>Login</h2>
-    <b-form @submit.prevent="login">
-      <b-form-group label="Email">
-        <b-form-input v-model="email" type="email" required></b-form-input>
-      </b-form-group>
-      <b-form-group label="Password">
-        <b-form-input v-model="password" type="password" required></b-form-input>
-      </b-form-group>
-      <b-button id="login-button" type="submit" variant="primary">Login</b-button>
-      <p class="register-text">
-        Don't have an account? 
-        <b-button variant="link" @click="goRegister">Register</b-button>
-      </p>
-      <p class="error-message" v-if="error">{{ error }}</p>
-    </b-form>
+  <div class="auth">
+    <!-- Left panel -->
+    <div class="left">
+      <div class="left-content">
+        <h2>Hello, Welcome</h2>
+        <p>Don't have an account yet?</p>
+        <button class="register-btn" @click="goRegister">Register</button>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="right">
+        <div class="login-title">
+      <h3>Login</h3>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" v-model="email" placeholder="Username" />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" v-model="password" placeholder="Password" />
+      </div>
+
+      <p class="forgot">Forgot Password?</p>
+
+      <button class="login-btn" @click="login">LOGIN</button>
+
+      <p class="social-text">or login with social platforms</p>
+      <div class="social-icons">
+        <div class="social-icon"><i class="fa-brands fa-google"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-facebook-f"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-twitter"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+      </div>
+
+      <p class="error" v-if="error">{{ error }}</p>
+    </div>
   </div>
 </template>
 
@@ -33,19 +57,14 @@ export default {
   methods: {
     async login() {
       try {
-        const response = await Api.post('/users/login', {
+        const response = await Api.post("/users/login", {
           email: this.email,
           password: this.password
         });
-
-        // Save user in localStorage
-        localStorage.setItem('user', JSON.stringify(response.data.user));
-
+        localStorage.setItem("user", JSON.stringify(response.data.user));
         this.error = "";
-        //alert(`Logged in as ${response.data.user.first_name}`);
-        this.$router.push('/home');
+        this.$router.push("/home");
       } catch (err) {
-        console.error(err);
         this.error = err.response?.data?.message || "Login failed";
       }
     },
