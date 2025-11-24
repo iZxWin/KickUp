@@ -5,6 +5,14 @@ exports.registerUser = async (req, res) => {
   try {
     const { first_name, last_name, email, password } = req.body;
 
+    if (!email) {
+      return res.status(400).json({ message: "Email is required" });
+    }
+
+    if (!password) {
+      return res.status(400).json({ message: "Password is required" });
+    }
+
     // Verify if the user already exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
