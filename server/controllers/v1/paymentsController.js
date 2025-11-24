@@ -8,7 +8,7 @@ exports.createPayment = async (req, res) => {
         // Validation if reservation exists
         const reservationExists = await Reservation.findOne({ id_reservation: req.body.id_reservation });
         if (!reservationExists) {
-            return res.status(400).json({ message: "Reservation not found" });
+            return res.status(404).json({ message: "Reservation not found" });
         }
         
         // Generate incremental id_payment
