@@ -18,6 +18,11 @@ exports.createReservation = async (req, res) => {
             return res.status(400).json({ message: "Field not found" });
         }
 
+        const dateExists = await Reservation.findOne({ date: req.body.date });
+        if (!req.body.date) {
+            return res.status(400).json({ message: "Date is required" });
+        }
+
         // Validation 3: Check for booking conflicts (same field, date, and overlapping time)
         const conflict = await Reservation.findOne({
             id_field: req.body.id_field,
@@ -77,6 +82,7 @@ exports.getReservationById = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOne({ id_reservation: id });
+        if (!id) return res.status(404).json({ message: "ID not found" });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
         
         // Build HATEOAS response
@@ -97,6 +103,7 @@ exports.updateReservation = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOneAndUpdate({ id_reservation: id }, req.body, { new: true });
+        if (!id) return res.status(404).json({ message: "ID not found" });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
         res.json(reservation);
     } catch (err) {
@@ -110,6 +117,7 @@ exports.patchReservation = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOneAndUpdate({ id_reservation: id }, { $set: req.body }, { new: true });
+        if (!id) return res.status(404).json({ message: "ID not found" });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
         res.json(reservation);
     } catch (err) {
@@ -123,6 +131,7 @@ exports.deleteReservation = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const reservation = await Reservation.findOneAndDelete({ id_reservation: id });
+        if (!id) return res.status(404).json({ message: "ID not found" });
         if (!reservation) return res.status(404).json({ message: "Reservation not found" });
         res.json({ message: "Reservation deleted successfully" });
     } catch (err) {

@@ -6,20 +6,26 @@ const Reservation = require("../../models/Reservation");
 // create a new field
 exports.createField = async (req, res) => {
   try {
+    // Validate required fields before saving
+    const { location, type, size, base_price } = req.body;
+    if (!location || location.trim() === "") {
+      return res.status(400).json({ message: "Field location is required" });
+    }
+
     // Generate incremental id_field
     const lastField = await Field.findOne().sort({ id_field: -1 });
     const nextId = lastField ? lastField.id_field + 1 : 1;
 
     const field = new Field({
       id_field: nextId,
-      location: req.body.location,
-      type: req.body.type,
-      size: req.body.size,
-      base_price: req.body.base_price
+      location: location.trim(),
+      type,
+      size,
+      base_price
     });
 
     await field.save();
-    res.status(201).json(field);
+    return res.status(201).json(field);
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Error creating field" });
@@ -93,7 +99,10 @@ exports.getAllFields = async (req, res) => {
 // get a field by ID
 exports.getFieldById = async (req, res) => {
   try {
-    const field = await Field.findOne({ id_field: req.params.id });
+    const id = parseInt(req.params.id, 10);
+    if (isNaN(id)) return res.status(400).json({ message: "ID must be numeric" });
+
+    const field = await Field.findOne({ id_field: id });
     if (!field) return res.status(404).json({ message: "Field not found" });
     res.json(field);
   } catch (err) {
