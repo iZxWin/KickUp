@@ -1,0 +1,25 @@
+.login-page {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: left;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.login-page h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.register-text {
+  margin-top: 10px;
+  text-align: center;
+}
+
+#login-button {
+  width: 100%;
+  margin-top: 15px;
+}
