@@ -18,6 +18,11 @@ exports.createReservation = async (req, res) => {
             return res.status(400).json({ message: "Field not found" });
         }
 
+        const dateExists = await Reservation.findOne({ date: req.body.date });
+        if (!req.body.date) {
+            return res.status(400).json({ message: "Date is required" });
+        }
+
         // Validation 3: Check for booking conflicts (same field, date, and overlapping time)
         const conflict = await Reservation.findOne({
             id_field: req.body.id_field,
