@@ -99,7 +99,10 @@ exports.getAllFields = async (req, res) => {
 // get a field by ID
 exports.getFieldById = async (req, res) => {
   try {
-    const field = await Field.findOne({ id_field: req.params.id });
+    const id = parseInt(req.params.id, 10);
+    if (isNaN(id)) return res.status(400).json({ message: "ID must be numeric" });
+
+    const field = await Field.findOne({ id_field: id });
     if (!field) return res.status(404).json({ message: "Field not found" });
     res.json(field);
   } catch (err) {
