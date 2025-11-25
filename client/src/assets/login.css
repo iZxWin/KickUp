@@ -66,6 +66,14 @@ body {
     display: inline-block;
     white-space: nowrap; 
 }
+.left-content .app-name {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-top: -10px;
+    letter-spacing: -0.3px;
+    display: inline-block;
+    white-space: nowrap; 
+}
 
 .left-content p {
   font-size: 1.1rem;

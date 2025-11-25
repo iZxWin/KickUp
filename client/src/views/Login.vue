@@ -4,6 +4,7 @@
     <div class="left">
       <div class="left-content">
         <h2>Hello, Welcome</h2>
+        <h2 class="app-name">to KickUp</h2>
         <p>Don't have an account yet?</p>
         <button class="register-btn" @click="goRegister">Register</button>
       </div>
