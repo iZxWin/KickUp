@@ -17,7 +17,7 @@
 
       <div class="input-group">
         <i class="fa-solid fa-user"></i>
-        <input type="text" v-model="email" placeholder="Username" />
+        <input type="text" v-model="email" placeholder="Email" />
       </div>
 
       <div class="input-group">
@@ -75,4 +75,4 @@ export default {
 };
 </script>
 
-<style src="../assets/login.css" scoped></style>
+<style src="../assets/login.css"></style>
