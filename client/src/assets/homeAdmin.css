@@ -1,0 +1,107 @@
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: "Arial", sans-serif;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #2c3e50;
+}
+
+.admin-nav {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.admin-nav button {
+  padding: 12px 24px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.admin-nav button:hover {
+  background: #125ea8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.admin-nav button:active {
+  transform: translateY(0);
+}
+
+hr {
+  border: none;
+  border-top: 2px solid #e0e0e0;
+  margin: 25px 0;
+}
+
+.section-title {
+  font-size: 26px;
+  margin: 20px 0;
+  font-weight: bold;
+  color: #2c3e50;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1976d2;
+}
+
+/* TABLAS */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.admin-table th {
+  background: #1976d2;
+  color: white;
+  padding: 14px 12px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e8e8e8;
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tr:hover {
+  background: #f5f8fa;
+}
+
+.admin-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+

@@ -1,0 +1,177 @@
+<template>
+  <div class="admin-container">
+
+    <h1 class="title">Admin Dashboard</h1>
+
+    <!-- nav buttons -->
+    <div class="admin-nav">
+      <button @click="section = 'users'">Users</button>
+      <button @click="section = 'fields'">Fields</button>
+      <button @click="section = 'reservations'">Reservations</button>
+      <button @click="section = 'payments'">Payments</button>
+    </div>
+
+    <hr />
+
+    <!-- users section -->
+    <div v-if="section === 'users'">
+      <h2 class="section-title">Users</h2>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Name</th>
+            <th>Lastname</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr v-for="u in users" :key="u.id_user">
+            <td>{{ u.id_user }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ u.first_name }}</td>
+            <td>{{ u.last_name }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- fields section -->
+    <div v-if="section === 'fields'">
+      <h2 class="section-title">Fields</h2>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Location</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr v-for="f in fields" :key="f.id_field">
+            <td>{{ f.id_field }}</td>
+            <td>{{ f.location }}</td>
+            <td>{{ f.type }}</td>
+            <td>{{ f.size }}</td>
+            <td>{{ f.base_price }} Kr</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- reservations section -->
+    <div v-if="section === 'reservations'">
+      <h2 class="section-title">Reservations</h2>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>User Email</th>
+            <th>Field ID</th>
+            <th>Date</th>
+            <th>Start</th>
+            <th>Finish</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr v-for="r in reservations" :key="r.id_reservation">
+            <td>{{ r.id_reservation }}</td>
+            <td>{{ r.id_user }}</td>
+            <td>{{ getUserEmail(r.id_user) }}</td>
+            <td>{{ r.id_field }}</td>
+            <td>{{ formatDate(r.date) }}</td>
+            <td>{{ r.start_time }}</td>
+            <td>{{ r.finish_time }}</td>
+            <td>{{ r.total_amount }} Kr</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- payments section -->
+    <div v-if="section === 'payments'">
+      <h2 class="section-title">Payments</h2>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Amount</th>
+            <th>User</th>
+            <th>Reservation</th>
+            <th>Date</th>
+            <th>Method</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr v-for="p in payments" :key="p._id">
+            <td>{{ p._id }}</td>
+            <td>{{ p.amount }} €</td>
+            <td>{{ p.user?.email || p.user }}</td>
+            <td>{{ p.reservation?._id || p.reservation }}</td>
+            <td>{{ formatDate(p.date) }}</td>
+            <td>{{ p.paymentMethod }}</td>
+            <td>{{ p.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</template>
+
+<script>
+import { Api } from "@/Api";
+
+export default {
+  name: "AdminHome",
+
+  data() {
+    return {
+      section: "users",
+      users: [],
+      fields: [],
+      reservations: [],
+      payments: []
+    };
+  },
+
+  methods: {
+    formatDate(date) {
+      return new Date(date).toLocaleDateString();
+    },
+    getUserEmail(id) {
+      const u = this.users.find(u => u.id_user === id);
+      return u ? u.email : "N/A";
+    }
+  },
+
+  async mounted() {
+    try {
+      this.users = (await Api.get("/users")).data;
+      this.fields = (await Api.get("/fields")).data;
+      this.reservations = (await Api.get("/reservations")).data;
+      this.payments = (await Api.get("/payments")).data;
+
+    } catch (e) {
+      console.error("Admin fetch error:", e);
+    }
+  }
+};
+</script>
+
+<style src="../assets/homeAdmin.css"></style>
