@@ -108,24 +108,20 @@
         <thead>
           <tr>
             <th>ID</th>
-            <th>Amount</th>
+            <th>Reservation ID</th>
             <th>User</th>
-            <th>Reservation</th>
-            <th>Date</th>
+            <th>Amount</th>
             <th>Method</th>
-            <th>Status</th>
           </tr>
         </thead>
 
         <tbody>
-          <tr v-for="p in payments" :key="p._id">
-            <td>{{ p._id }}</td>
+          <tr v-for="p in payments" :key="p.id_payment">
+            <td>{{ p.id_payment }}</td>
+            <td>{{ getIdReservation(p.id_reservation) }}</td>
+            <td>{{ getUserEmail(p.id_user) }}</td>
             <td>{{ p.amount }} €</td>
-            <td>{{ p.user?.email || p.user }}</td>
-            <td>{{ p.reservation?._id || p.reservation }}</td>
-            <td>{{ formatDate(p.date) }}</td>
-            <td>{{ p.paymentMethod }}</td>
-            <td>{{ p.status }}</td>
+            <td>{{p.method}}</td>
           </tr>
         </tbody>
       </table>
@@ -157,6 +153,10 @@ export default {
     getUserEmail(id) {
       const u = this.users.find(u => u.id_user === id);
       return u ? u.email : "N/A";
+    },
+    getIdReservation(id) {
+      const r = this.reservations.find(r => r.id_reservation === id);
+      return r ? r.id_reservation : "N/A";
     }
   },
 
