@@ -34,7 +34,7 @@
       <div class="social-icons">
         <div class="social-icon"><i class="fa-brands fa-google"></i></div>
         <div class="social-icon"><i class="fa-brands fa-facebook-f"></i></div>
-        <div class="social-icon"><i class="fa-brands fa-twitter"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-x-twitter"></i></div>
         <div class="social-icon"><i class="fa-brands fa-linkedin-in"></i></div>
       </div>
 

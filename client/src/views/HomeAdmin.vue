@@ -109,7 +109,6 @@
           <tr>
             <th>ID</th>
             <th>Reservation ID</th>
-            <th>User</th>
             <th>Amount</th>
             <th>Method</th>
           </tr>
@@ -119,7 +118,6 @@
           <tr v-for="p in payments" :key="p.id_payment">
             <td>{{ p.id_payment }}</td>
             <td>{{ getIdReservation(p.id_reservation) }}</td>
-            <td>{{ getUserEmail(p.id_user) }}</td>
             <td>{{ p.amount }} €</td>
             <td>{{p.method}}</td>
           </tr>
