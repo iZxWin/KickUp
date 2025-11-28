@@ -40,7 +40,7 @@ export default{
                     password: this.password
                 });
                 this.error="";
-                this.$router.push("/login");
+                this.$router.push("/");
             } catch (err) {
                 this.error = err.response?.data?.message || "Register failed";
             }
