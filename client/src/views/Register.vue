@@ -1,22 +1,19 @@
 <template> 
-    <div class = 'register-title'>
+    <div class="register-title">
         <h2>Fill in your information below!</h2>
         
         <!--boxes to input user's information-->
-        <div class = 'input-group'>
-            <input type="text", v-model="email" placeholder="Email"></input>
-            <input type="text", v-model="first_name" placeholder="First_name"/>
-            <input type="text", v-model="last_name" placeholder="Last_name"/>
-            <input type="password", v-model="password" placeholder="Password"/>
-
-
+        <div class="input-group">
+            <input type="text" v-model="email" placeholder="Email" />
+            <input type="text" v-model="first_name" placeholder="First Name" />
+            <input type="text" v-model="last_name" placeholder="Last Name" />
+            <input type="password" v-model="password" placeholder="Password" />
         </div>
 
-        <button class = 'register-btn' @click="register"> Register </button>
+        <button class="register-btn" @click="register">Register</button>
 
-        <p class="error" v-if="error"> {{ error }}</p>
+        <p class="error" v-if="error">{{ error }}</p>
     </div>
-
 </template>
 
 <script>
