@@ -34,7 +34,7 @@
       <div class="social-icons">
         <div class="social-icon"><i class="fa-brands fa-google"></i></div>
         <div class="social-icon"><i class="fa-brands fa-facebook-f"></i></div>
-        <div class="social-icon"><i class="fa-brands fa-twitter"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-x-twitter"></i></div>
         <div class="social-icon"><i class="fa-brands fa-linkedin-in"></i></div>
       </div>
 
@@ -62,9 +62,17 @@ export default {
           email: this.email,
           password: this.password
         });
+        
+        const user = response.data.user;
         localStorage.setItem("user", JSON.stringify(response.data.user));
         this.error = "";
-        this.$router.push("/home");
+
+        if (user.role === "admin") {
+            this.$router.push("/admin");
+        } else {
+            this.$router.push("/home");
+        }
+
       } catch (err) {
         this.error = err.response?.data?.message || "Login failed";
       }
