@@ -5,8 +5,8 @@ const reservationSchema = new mongoose.Schema({
   id_user: { type: Number, required: true },     // FK → User
   id_field: { type: Number, required: true },    // FK → Field
   date: { type: Date, required: true },          // Reservation date
-  start_time: { type: String, required: true },  // Ej: "14:00"
-  finish_time: { type: String, required: true }, // Ej: "15:00"
+  start_time: { type: String, required: true },  // Ex: "14:00"
+  finish_time: { type: String, required: true }, // Ex: "15:00"
   total_amount: { type: Number, required: true } // Total amount to pay
 });
 

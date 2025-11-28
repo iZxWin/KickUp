@@ -3,16 +3,37 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Home from './views/Home.vue'
 import Login from './views/Login.vue'
 import Register from './views/Register.vue'
+import HomeAdmin from './views/HomeAdmin.vue'
+
 
 const routes = [
-  { path: '/', name: 'login', component: Login }, // Root now shows login as the first page
+  { path: '/', redirect: '/login' }, // default route
+  { path: '/login', name: 'login', component: Login },
   { path: '/register', name: 'register', component: Register},
-  { path: '/home', name: 'home', component: Home }
+  { path: '/home', name: 'home', component: Home },
+  { path: '/admin', name: 'admin', component: HomeAdmin }
 ]
 
 const router = createRouter({
   history: createWebHistory(),
   routes
 })
+
+// Navigation guard to protect routes
+router.beforeEach((to, from, next) => {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  // If no user is logged in and the route is not login → redirect to login
+  if (!user && to.name !== "login") {
+    return next({ name: "login" });
+  }
+
+  // If the route is admin and the user is NOT admin → redirect to normal home
+  if (to.name === "admin" && user?.role !== "admin") {
+    return next({ name: "home" });
+  }
+
+  next();
+});
 
 export default router

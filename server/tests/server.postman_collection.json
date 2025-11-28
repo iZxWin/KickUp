@@ -9,6 +9,511 @@
 	},
 	"item": [
 		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Valid",
+					"item": [
+						{
+							"name": "Post User",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r",
+											"\r",
+											"const response = pm.response.json();\r",
+											"pm.collectionVariables.set(\"user_id\", response.user.id_user);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const random = Math.floor(Math.random() * 100000);\r",
+											"pm.collectionVariables.set(\"random_email\", `leo${random}@chalmers.se`);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"first_name\": \"Leo\",\r\n  \"last_name\": \"Blomqvist\",\r\n  \"email\": \"{{random_email}}\",\r\n  \"password\": \"Incorrect\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/users/register",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Login User",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{ \r\n    \"email\": \"{{random_email}}\", \r\n    \"password\": \"Incorrect\" \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/users/login",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Users",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/users",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get UserID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/users/{{user_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"{{user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Put UserID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"email\": \"leo@chalmers.se\", \r\n    \"password\": \"Incorrect2\" \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/users/{{user_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"{{user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Patch UserID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{ \"last_name\": \"Blomqvist\" }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/users/{{user_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"{{user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete UserID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/users/{{user_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"{{user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Users",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/users",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Post User Copy",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r",
+											"const response = pm.response.json();\r",
+											"pm.collectionVariables.set(\"user_id\", response.user.id_user);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const random = Math.floor(Math.random() * 100000);\r",
+											"pm.variables.set(\"random_email\", `leo${random}@chalmers.se`);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"first_name\": \"Leo\",\r\n  \"last_name\": \"Blomqvist\",\r\n  \"email\": \"{{random_email}}\",\r\n  \"password\": \"Incorrect\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/users/register",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"register"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Invalid",
+					"item": [
+						{
+							"name": "Missing Email",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Should return 400 Bad Request\", () => {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Error should contain message field\", () => {\r",
+											"    const body = pm.response.json();\r",
+											"    pm.expect(body).to.have.property(\"message\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"password\": \"Incorrect\" \r\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/users/register",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Missing Password",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Should return 400 Bad Request\", () => {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Error should contain message field\", () => {\r",
+											"    const body = pm.response.json();\r",
+											"    pm.expect(body).to.have.property(\"message\");\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"email\": \"leo@chalmers1.se\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/users/register",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										"register"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Fields",
 			"item": [
 				{
@@ -23,17 +528,16 @@
 										"exec": [
 											"pm.test(\"Status is 201\", () => pm.response.to.have.status(201));\r",
 											"\r",
-											"let json = pm.response.json();\r",
+											"const response = pm.response.json();\r",
 											"\r",
 											"pm.test(\"Field object contains required keys\", () => {\r",
-											"    pm.expect(json).to.have.property(\"id_field\");\r",
-											"    pm.expect(json).to.have.property(\"location\");\r",
-											"    pm.expect(json).to.have.property(\"type\");\r",
-											"    pm.expect(json).to.have.property(\"size\");\r",
+											"    pm.expect(response).to.have.property(\"id_field\");\r",
+											"    pm.expect(response).to.have.property(\"location\");\r",
+											"    pm.expect(response).to.have.property(\"type\");\r",
+											"    pm.expect(response).to.have.property(\"size\");\r",
 											"});\r",
 											"\r",
-											"pm.globals.set(\"field_id\", json.id_field);\r",
-											""
+											"pm.collectionVariables.set(\"field_id\", response.id_field);"
 										],
 										"type": "text/javascript",
 										"packages": {},
@@ -114,7 +618,7 @@
 										"exec": [
 											"pm.test(\"Status is 200\", () => pm.response.to.have.status(200));\r",
 											"pm.test(\"Correct field returned\", () => {\r",
-											"    pm.expect(pm.response.json().id_field).to.eql(Number(pm.environment.get(\"field_id\")));\r",
+											"    pm.expect(pm.response.json().id_field).to.eql(Number(pm.collectionVariables.get(\"field_id\")));\r",
 											"});\r",
 											""
 										],
@@ -312,16 +816,16 @@
 										"exec": [
 											"pm.test(\"Status is 201\", () => pm.response.to.have.status(201));\r",
 											"\r",
-											"let json = pm.response.json();\r",
+											"const response = pm.response.json();\r",
 											"\r",
 											"pm.test(\"Field object contains required keys\", () => {\r",
-											"    pm.expect(json).to.have.property(\"id_field\");\r",
-											"    pm.expect(json).to.have.property(\"location\");\r",
-											"    pm.expect(json).to.have.property(\"type\");\r",
-											"    pm.expect(json).to.have.property(\"size\");\r",
+											"    pm.expect(response).to.have.property(\"id_field\");\r",
+											"    pm.expect(response).to.have.property(\"location\");\r",
+											"    pm.expect(response).to.have.property(\"type\");\r",
+											"    pm.expect(response).to.have.property(\"size\");\r",
 											"});\r",
 											"\r",
-											"pm.globals.set(\"field_id\", json.id_field);\r",
+											"pm.collectionVariables.set(\"field_id\", response.id_field);\r",
 											""
 										],
 										"type": "text/javascript",
@@ -420,8 +924,8 @@
 									"listen": "test",
 									"script": {
 										"exec": [
-											"pm.test(\"Should return 400 for invalid ID format\", () => {\r",
-											"    pm.expect(pm.response.code).to.be(400);\r",
+											"pm.test(\"Should return 400 for invalid ID format\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
 											"});\r",
 											""
 										],
@@ -452,6 +956,69 @@
 				{
 					"name": "Reservations",
 					"item": [
+						{
+							"name": "Post Reservation For A Field",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has reservation fields\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData).to.have.property(\"id_reservation\");\r",
+											"    pm.expect(jsonData).to.have.property(\"id_field\");\r",
+											"    pm.expect(jsonData).to.have.property(\"id_user\");\r",
+											"    pm.expect(jsonData).to.have.property(\"date\");\r",
+											"    pm.expect(jsonData).to.have.property(\"start_time\");\r",
+											"    pm.expect(jsonData).to.have.property(\"finish_time\");\r",
+											"    pm.expect(jsonData).to.have.property(\"total_amount\");\r",
+											"});\r",
+											"\r",
+											"const response = pm.response.json();\r",
+											"pm.collectionVariables.set(\"reservation_id\", response.id_reservation);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id_user\": {{user_id}},\r\n  \"date\": \"2025-11-25\",\r\n  \"start_time\": \"18:00\",\r\n  \"finish_time\": \"20:00\",\r\n  \"total_amount\": 500\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/fields/{{field_id}}/reservations",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"fields",
+										"{{field_id}}",
+										"reservations"
+									]
+								}
+							},
+							"response": []
+						},
 						{
 							"name": "Get Reservations For A Field",
 							"event": [
@@ -493,69 +1060,6 @@
 							"response": []
 						},
 						{
-							"name": "Post Reservation For A Field",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status code is 201\", function () {\r",
-											"    pm.response.to.have.status(201);\r",
-											"});\r",
-											"\r",
-											"pm.test(\"Response has reservation fields\", function () {\r",
-											"    var jsonData = pm.response.json();\r",
-											"    pm.expect(jsonData).to.have.property(\"id_reservation\");\r",
-											"    pm.expect(jsonData).to.have.property(\"id_field\");\r",
-											"    pm.expect(jsonData).to.have.property(\"id_user\");\r",
-											"    pm.expect(jsonData).to.have.property(\"date\");\r",
-											"    pm.expect(jsonData).to.have.property(\"start_time\");\r",
-											"    pm.expect(jsonData).to.have.property(\"finish_time\");\r",
-											"    pm.expect(jsonData).to.have.property(\"total_amount\");\r",
-											"});\r",
-											"\r",
-											"const response = pm.response.json();\r",
-											"pm.globals.set(\"reservation_id\", response.id_reservation);"
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "POST",
-								"header": [
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"body": {
-									"mode": "raw",
-									"raw": "{\r\n  \"id_user\": {{user_id}},\r\n  \"date\": \"2025-11-25\",\r\n  \"start_time\": \"18:00\",\r\n  \"finish_time\": \"20:00\",\r\n  \"total_amount\": 500\r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{base_url}}/fields/{{field_id}}/reservations",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"fields",
-										"{{field_id}}",
-										"reservations"
-									]
-								}
-							},
-							"response": []
-						},
-						{
 							"name": "Get A Reservation For A Field",
 							"event": [
 								{
@@ -568,7 +1072,7 @@
 											"\r",
 											"pm.test(\"Response has correct reservation ID\", function () {\r",
 											"    var jsonData = pm.response.json();\r",
-											"    pm.expect(jsonData.id_reservation).to.eql(parseInt(pm.globals.get(\"reservation_id\")));\r",
+											"    pm.expect(jsonData.id_reservation).to.eql(parseInt(pm.collectionVariables.get(\"reservation_id\")));\r",
 											"});\r",
 											""
 										],
@@ -648,489 +1152,6 @@
 			]
 		},
 		{
-			"name": "Users",
-			"item": [
-				{
-					"name": "Valid",
-					"item": [
-						{
-							"name": "Post User",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r",
-											"pm.globals.set(\"user_id\", pm.response.json().id_user);\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "POST",
-								"header": [
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"body": {
-									"mode": "raw",
-									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"email\": \"leo@chalmers.se\", \r\n    \"password\": \"Incorrect\" \r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{base_url}}/users/register",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"register"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Login User",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
-											"pm.globals.set(\"user_id\", pm.response.json().id_user);"
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "POST",
-								"header": [
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"body": {
-									"mode": "raw",
-									"raw": "{ \r\n    \"email\": \"leo@chalmers.se\", \r\n    \"password\": \"Incorrect\" \r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{base_url}}/users/login",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"login"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Get Users",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "GET",
-								"header": [],
-								"url": {
-									"raw": "{{base_url}}/users",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Get UserID",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "GET",
-								"header": [],
-								"url": {
-									"raw": "{{base_url}}/users/{{user_id}}",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"{{user_id}}"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Put UserID",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "PUT",
-								"header": [
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"body": {
-									"mode": "raw",
-									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"email\": \"leo@chalmers.se\", \r\n    \"password\": \"Incorrect2\" \r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{base_url}}/users/{{user_id}}",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"{{user_id}}"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Patch UserID",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"protocolProfileBehavior": {
-								"disableBodyPruning": true
-							},
-							"request": {
-								"method": "GET",
-								"header": [
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"body": {
-									"mode": "raw",
-									"raw": "{ \"last_name\": \"Blomqvist\" }",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{base_url}}/users/{{user_id}}",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"{{user_id}}"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Delete UserID",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "DELETE",
-								"header": [],
-								"url": {
-									"raw": "{{base_url}}/users/{{user_id}}",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"{{user_id}}"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Delete Users",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "DELETE",
-								"header": [],
-								"url": {
-									"raw": "{{base_url}}/users",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Post User Copy",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r",
-											"pm.globals.set(\"user_id\", pm.response.json().id_user);\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "POST",
-								"header": [
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"body": {
-									"mode": "raw",
-									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"email\": \"leo@chalmers.se\", \r\n    \"password\": \"Incorrect\" \r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{base_url}}/users/register",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"register"
-									]
-								}
-							},
-							"response": []
-						}
-					]
-				},
-				{
-					"name": "Invalid",
-					"item": [
-						{
-							"name": "Missing Email",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Should return 400 Bad Request\", () => {\r",
-											"    pm.response.to.have.status(400);\r",
-											"});\r",
-											"\r",
-											"pm.test(\"Error should contain message field\", () => {\r",
-											"    const body = pm.response.json();\r",
-											"    pm.expect(body).to.have.property(\"message\");\r",
-											"});"
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "POST",
-								"header": [
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"body": {
-									"mode": "raw",
-									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"password\": \"Incorrect\" \r\n}"
-								},
-								"url": {
-									"raw": "{{base_url}}/users/register",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"register"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Missing Password",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											"pm.test(\"Should return 400 Bad Request\", () => {\r",
-											"    pm.response.to.have.status(400);\r",
-											"});\r",
-											"\r",
-											"pm.test(\"Error should contain message field\", () => {\r",
-											"    const body = pm.response.json();\r",
-											"    pm.expect(body).to.have.property(\"message\");\r",
-											"});\r",
-											""
-										],
-										"type": "text/javascript",
-										"packages": {},
-										"requests": {}
-									}
-								}
-							],
-							"request": {
-								"method": "POST",
-								"header": [
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"body": {
-									"mode": "raw",
-									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"email\": \"leo@chalmers1.se\"\r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{base_url}}/users/register",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"users",
-										"register"
-									]
-								}
-							},
-							"response": []
-						}
-					]
-				}
-			]
-		},
-		{
 			"name": "Reservations",
 			"item": [
 				{
@@ -1146,7 +1167,7 @@
 											"pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r",
 											"\r",
 											"const response = pm.response.json();\r",
-											"pm.globals.set(\"reservation_id\", response.id_reservation);"
+											"pm.collectionVariables.set(\"reservation_id\", response.id_reservation);"
 										],
 										"type": "text/javascript",
 										"packages": {},
@@ -1224,7 +1245,7 @@
 										"exec": [
 											"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
 											"pm.test(\"Correct reservation returned\", () => {\r",
-											"    pm.expect(pm.response.json().id_reservation).to.eql(Number(pm.globals.get(\"reservation_id\")));\r",
+											"    pm.expect(pm.response.json().id_reservation).to.eql(Number(pm.collectionVariables.get(\"reservation_id\")));\r",
 											"});"
 										],
 										"type": "text/javascript",
@@ -1416,7 +1437,7 @@
 											"pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r",
 											"\r",
 											"const response = pm.response.json();\r",
-											"pm.globals.set(\"reservation_id\", response.id_reservation);"
+											"pm.collectionVariables.set(\"reservation_id\", response.id_reservation);"
 										],
 										"type": "text/javascript",
 										"packages": {},
@@ -1552,7 +1573,10 @@
 									"listen": "test",
 									"script": {
 										"exec": [
-											"pm.globals.set(\"reservation_id_A\", response.id_reservation)"
+											"pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r",
+											"\r",
+											"const response = pm.response.json();\r",
+											"pm.collectionVariables.set(\"reservation_id_A\", response.id_reservation);"
 										],
 										"type": "text/javascript",
 										"packages": {},
@@ -1655,7 +1679,7 @@
 									"script": {
 										"exec": [
 											"pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r",
-											"pm.globals.set(\"payment_id\", pm.response.json().id_payment);\r",
+											"pm.collectionVariables.set(\"payment_id\", pm.response.json().id_payment);\r",
 											""
 										],
 										"type": "text/javascript",
@@ -1847,6 +1871,91 @@
 					]
 				}
 			]
+		},
+		{
+			"name": "Delete Reservations Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"reservations"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3001/api"
+		},
+		{
+			"key": "user_id",
+			"value": "1"
+		},
+		{
+			"key": "field_id",
+			"value": "1"
+		},
+		{
+			"key": "reservation_id",
+			"value": "1"
+		},
+		{
+			"key": "payment_id",
+			"value": "1"
+		},
+		{
+			"key": "reservation_id_A",
+			"value": ""
+		},
+		{
+			"key": "random_email",
+			"value": ""
 		}
 	]
 }
