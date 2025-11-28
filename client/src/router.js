@@ -2,12 +2,14 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from './views/Home.vue'
 import Login from './views/Login.vue'
+import Register from './views/Register.vue'
 import HomeAdmin from './views/HomeAdmin.vue'
 
 
 const routes = [
   { path: '/', redirect: '/login' }, // default route
   { path: '/login', name: 'login', component: Login },
+  { path: '/register', name: 'register', component: Register},
   { path: '/home', name: 'home', component: Home },
   { path: '/admin', name: 'admin', component: HomeAdmin }
 ]
