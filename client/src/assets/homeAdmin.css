@@ -57,7 +57,7 @@ hr {
   font-size: 1.8rem;
   margin: 25px 0;
   font-weight: 700;
-  color: #22c55e;
+  color: #1a1a1a;
   text-align: center;
   padding-bottom: 12px;
   border-bottom: 3px solid #16a34a;
@@ -108,3 +108,96 @@ hr {
 }
 
 
+
+/* Update Price Styles */
+.update-price-cell {
+  padding: 10px !important;
+}
+
+.price-update-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-input {
+  padding: 8px 12px;
+  border: 2px solid #e8e8e8;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  width: 110px;
+  transition: all 0.3s ease;
+  background: #fafafa;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* Remove number input arrows */
+.price-input::-webkit-outer-spin-button,
+.price-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.price-input:focus {
+  outline: none;
+  border-color: #22c55e;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+.price-input::placeholder {
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+/* Save button (check) */
+.save-btn {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+}
+
+/* Cancel button (X) */
+.cancel-btn {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancel-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.cancel-btn:active {
+  transform: translateY(0);
+}

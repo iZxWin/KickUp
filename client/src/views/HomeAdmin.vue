@@ -52,6 +52,7 @@
             <th>Type</th>
             <th>Size</th>
             <th>Price</th>
+            <th>Update Price</th>
           </tr>
         </thead>
 
@@ -62,6 +63,27 @@
             <td>{{ f.type }}</td>
             <td>{{ f.size }}</td>
             <td>{{ f.base_price }} Kr</td>
+
+            <td class="update-price-cell">
+              <div class="price-update-container">
+
+                <input type="number" v-model="f.newPrice" placeholder="New price"class="price-input"/>
+
+                <button 
+                  @click="updatePrice(f.id_field, f.newPrice)"
+                  class="save-btn"
+                  title="Save" >
+                  <i class="fas fa-check"></i>
+                </button>
+
+                <button 
+                  @click="f.newPrice = null"
+                  class="cancel-btn"
+                  title="Clear" >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -155,6 +177,28 @@ export default {
     getIdReservation(id) {
       const r = this.reservations.find(r => r.id_reservation === id);
       return r ? r.id_reservation : "N/A";
+    },
+    updatePrice(id_field, newPrice) {
+      if (!newPrice || isNaN(newPrice) || newPrice <= 0) {
+        alert("Please enter a valid price.");
+        return;
+      }
+
+      Api.put(`/fields/${id_field}`, { base_price: newPrice })
+        .then(() => {
+          // Refresh fields data
+          return Api.get("/fields");
+        })
+        .then(response => {
+          this.fields = response.data.map(field => ({
+            ...field,
+            newPrice: null
+          }));
+        })
+        .catch(err => {
+          console.error("Error updating price:", err);
+          alert("Failed to update price.");
+        });
     }
   },
 
