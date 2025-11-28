@@ -30,8 +30,8 @@ body {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Input Group */
-.input-group {
+/* Input Group - Scoped to Register page only */
+.register-title .input-group {
   background: #ffffff;
   padding: 40px;
   border-radius: 16px;
@@ -44,7 +44,7 @@ body {
   margin-bottom: 24px;
 }
 
-.input-group input {
+.register-title .input-group input {
   width: 100%;
   padding: 16px 20px;
   font-size: 15px;
@@ -56,19 +56,19 @@ body {
   background-color: #fafafa;
 }
 
-.input-group input:focus {
+.register-title .input-group input:focus {
   border-color: #22c55e;
   background-color: #ffffff;
   box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
 }
 
-.input-group input::placeholder {
+.register-title .input-group input::placeholder {
   color: #9e9e9e;
   font-weight: 400;
 }
 
-/* Register Button */
-.register-btn {
+/* Register Button - Scoped to Register page only */
+.register-title .register-btn {
   width: 100%;
   max-width: 450px;
   padding: 16px 32px;
@@ -84,18 +84,18 @@ body {
   margin-bottom: 16px;
 }
 
-.register-btn:hover {
+.register-title .register-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-.register-btn:active {
+.register-title .register-btn:active {
   transform: translateY(0);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Error Message */
-.error {
+/* Error Message - Scoped to Register page only */
+.register-title .error {
   color: #ef4444;
   background-color: #ffffff;
   padding: 12px 20px;
@@ -116,16 +116,16 @@ body {
     margin-bottom: 30px;
   }
 
-  .input-group {
+  .register-title .input-group {
     padding: 30px 24px;
     max-width: 100%;
   }
 
-  .register-btn {
+  .register-title .register-btn {
     max-width: 100%;
   }
 
-  .error {
+  .register-title .error {
     max-width: 100%;
   }
 }
@@ -139,17 +139,17 @@ body {
     font-size: 22px;
   }
 
-  .input-group {
+  .register-title .input-group {
     padding: 24px 20px;
     gap: 16px;
   }
 
-  .input-group input {
+  .register-title .input-group input {
     padding: 14px 16px;
     font-size: 14px;
   }
 
-  .register-btn {
+  .register-title .register-btn {
     padding: 14px 28px;
     font-size: 15px;
   }
