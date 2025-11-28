@@ -1871,6 +1871,37 @@
 					]
 				}
 			]
+		},
+		{
+			"name": "Delete Reservations Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"reservations"
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"event": [
