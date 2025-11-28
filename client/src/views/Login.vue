@@ -70,7 +70,7 @@ export default {
       }
     },
     goRegister() {
-      alert("Register not implemented yet");
+      this.$router.push("/register");
     }
   }
 };
