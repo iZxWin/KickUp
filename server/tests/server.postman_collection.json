@@ -102,7 +102,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{ \r\n    \"email\": {{$randomEmail}}, \r\n    \"password\": \"Incorrect\" \r\n}",
+									"raw": "{ \r\n    \"email\": \"{{random_email}}\", \r\n    \"password\": \"Incorrect\" \r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -924,8 +924,8 @@
 									"listen": "test",
 									"script": {
 										"exec": [
-											"pm.test(\"Should return 400 for invalid ID format\", () => {\r",
-											"    pm.expect(pm.response.code).to.be(400);\r",
+											"pm.test(\"Should return 400 for invalid ID format\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
 											"});\r",
 											""
 										],
