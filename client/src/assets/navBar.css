@@ -14,18 +14,36 @@
 }
 
 /* Left (logo) */
-.logo {
-  font-size: 26px;
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-left: 20px;
-  font-weight: 700;
-  color: #1a1a1a;
-  letter-spacing: -0.5px;
+  cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.logo:hover {
+.nav-left:hover .logo {
   color: #22c55e;
-  transform: scale(1.02);
+}
+
+.nav-left:hover .logo-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  transition: all 0.3s ease;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+  margin: 0;
+  transition: all 0.3s ease;
 }
 
 /* Center links */
@@ -79,13 +97,11 @@
   font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: 0.3px;
-  transition: all 0.3s ease;
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
   margin-right: 20px;
 }
 
 .logout-btn:hover {
-  transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
   background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
 }

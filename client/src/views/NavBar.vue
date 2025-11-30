@@ -1,6 +1,7 @@
 <template>
   <header class="navbar">
     <div class="nav-left">
+      <img src="/favicon.svg" alt="KickUp Logo" class="logo-icon" />
       <h1 class="logo">KickUp</h1>
     </div>
 
