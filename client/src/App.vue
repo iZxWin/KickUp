@@ -1,9 +1,18 @@
 <template>
   <div id="app">
     <!-- Render the content of the current page view -->
-    <router-view/>
+    <Navbar v-if="$route.path !== '/login' && $route.path !== '/admin'" />
+    <router-view />
   </div>
 </template>
+
+<script>
+import Navbar from "./views/NavBar.vue";
+
+export default {
+  components: { Navbar }
+};
+</script>
 
 <style>
 #app {
