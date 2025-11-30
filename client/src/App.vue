@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <!-- Render the content of the current page view -->
-    <Navbar v-if="$route.path !== '/login' && $route.path !== '/admin'" />
+    <Navbar v-if="$route.path !== '/login' && $route.path !== '/admin' && $route.path !== '/register'" />
     <router-view />
   </div>
 </template>
