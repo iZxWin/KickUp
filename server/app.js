@@ -6,7 +6,8 @@ var cors = require('cors');
 var history = require('connect-history-api-fallback');
 
 // Variables
-var mongoURI = "mongodb+srv://admin:12345@cluster0.l61nmej.mongodb.net/animalDevelopmentDB?appName=Cluster0";
+var mongoURI = process.env.MONGODB_URI 
+  || "mongodb+srv://admin:12345@cluster0.l61nmej.mongodb.net/animalDevelopmentDB?appName=Cluster0";
 var port = process.env.PORT || 3000;
 
 // Connect to MongoDB
