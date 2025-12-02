@@ -152,7 +152,7 @@ hr {
   font-size: 0.85rem;
 }
 
-/* Save button (check) */
+/* Save button */
 .save-btn {
   padding: 8px 12px;
   background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
@@ -177,7 +177,7 @@ hr {
   transform: translateY(0);
 }
 
-/* Cancel button (X) */
+/* Cancel button */
 .cancel-btn {
   padding: 8px 12px;
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
@@ -200,4 +200,35 @@ hr {
 
 .cancel-btn:active {
   transform: translateY(0);
+}
+
+/* Role toggle button */
+.role-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.role-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.role-btn:active {
+  transform: translateY(0);
+}
+
+.role-btn i {
+  font-size: 0.9rem;
 }

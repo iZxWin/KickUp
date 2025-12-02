@@ -25,6 +25,7 @@
             <th>Role</th>
             <th>Name</th>
             <th>Lastname</th>
+            <th>Actions</th>
           </tr>
         </thead>
 
@@ -35,6 +36,15 @@
             <td>{{ u.role }}</td>
             <td>{{ u.first_name }}</td>
             <td>{{ u.last_name }}</td>
+            <td>
+              <button 
+                @click="toggleUserRole(u.id_user, u.role)"
+                class="role-btn"
+                :title="`Change to ${u.role === 'customer' ? 'admin' : 'customer'}`">
+                <i class="fas fa-user-shield"></i>
+                {{ u.role === 'customer' ? 'Make Admin' : 'Make Customer' }}
+              </button>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -131,6 +141,7 @@
           <tr>
             <th>ID</th>
             <th>Reservation ID</th>
+            <th>User Email</th>
             <th>Amount</th>
             <th>Method</th>
           </tr>
@@ -140,7 +151,8 @@
           <tr v-for="p in payments" :key="p.id_payment">
             <td>{{ p.id_payment }}</td>
             <td>{{ getIdReservation(p.id_reservation) }}</td>
-            <td>{{ p.amount }} €</td>
+            <td>{{ getUserEmailByPayment(p) }}</td>
+            <td>{{ p.amount }} Kr</td>
             <td>{{p.method}}</td>
           </tr>
         </tbody>
@@ -178,6 +190,14 @@ export default {
       const r = this.reservations.find(r => r.id_reservation === id);
       return r ? r.id_reservation : "N/A";
     },
+    getUserEmailByPayment(p) {
+      const r = this.reservations.find(r => r.id_reservation === p.id_reservation);
+      if (r) {
+        const u = this.users.find(u => u.id_user === r.id_user);
+        return u ? u.email : "N/A";
+      }
+      return "N/A";
+    },
     updatePrice(id_field, newPrice) {
       if (!newPrice || isNaN(newPrice) || newPrice <= 0) {
         alert("Please enter a valid price.");
@@ -198,6 +218,26 @@ export default {
         .catch(err => {
           console.error("Error updating price:", err);
           alert("Failed to update price.");
+        });
+    },
+    toggleUserRole(id_user, currentRole) {
+      const newRole = currentRole === 'customer' ? 'admin' : 'customer';
+      
+      if (!confirm(`Are you sure you want to change this user's role to ${newRole}?`)) {
+        return;
+      }
+
+      Api.put(`/users/${id_user}`, { role: newRole })
+        .then(() => {
+          // Refresh users data
+          return Api.get("/users");
+        })
+        .then(response => {
+          this.users = response.data;
+        })
+        .catch(err => {
+          console.error("Error updating user role:", err);
+          alert("Failed to update user role.");
         });
     }
   },
