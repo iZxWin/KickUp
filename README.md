@@ -74,6 +74,14 @@ Our system is a web-based platform for booking football pitches. Users can brows
 * Payment: this page offers users the ability to securely complete their booking payments. It displays total cost to be paid, allows users to pick one of the accepted payment options and shows a confirmation once the payment has gone through successfully.
 * Profile Settings: this page gives users the control over their account and booking history. Users can update their personal information, notifications settings, manage payment preferences and saved cards.
 
+### Advanced feauture proposal:
+
+Infinite Scrolling for field List
+
+We want implementing infinite scrolling for the fields list in our booking system. Instead of requesting and displaying the full list of fields at once, the frontend will:
+Initially load a small batch of reservations (e.g., the first 10).Detect when the user reaches the bottom of the list (using an IntersectionObserver).Automatically request the next batch from the backend via a paginated endpoint.Append the newly fetched entries to the existing list without reloading or navigating away from the page.
+The backend will not return a huge list at once, instead it will support incremental fetching through pagination.
+
 ### Entity-Relationship (ER) Diagram
 
 ![ER Diagram](./images/ER_Diagram.png)
