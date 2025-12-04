@@ -72,9 +72,10 @@
   left: 50%;
   transform: translateX(-50%);
   width: 0;
-  height: 2px;
+  height: 3px;
   background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   transition: width 0.3s ease;
+  border-radius: 2px;
 }
 
 .nav-center a:hover {
@@ -83,6 +84,16 @@
 }
 
 .nav-center a:hover::after {
+  width: 80%;
+}
+
+/* Active link style */
+.nav-center a.active {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.nav-center a.active::after {
   width: 80%;
 }
 
