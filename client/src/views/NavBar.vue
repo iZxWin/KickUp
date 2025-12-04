@@ -6,9 +6,9 @@
     </div>
 
     <nav class="nav-center">
-      <a @click="$router.push('/home')">Home</a>
-      <a @click="$router.push('/my-reservations')">My Reservations</a>
-      <a @click="$router.push('/contact')">Contact</a>
+      <a @click="$router.push('/home')" :class="{ active: $route.path === '/home' }">Home</a>
+      <a @click="$router.push('/reservations')" :class="{ active: $route.path === '/reservations' }">My Reservations</a>
+      <a @click="$router.push('/contact')" :class="{ active: $route.path === '/contact' }">Contact</a>
     </nav>
 
     <div class="nav-right">

@@ -4,6 +4,7 @@ import Home from './views/Home.vue'
 import Login from './views/Login.vue'
 import Register from './views/Register.vue'
 import HomeAdmin from './views/HomeAdmin.vue'
+import Reservations from './views/Reservations.vue' 
 
 
 const routes = [
@@ -11,7 +12,8 @@ const routes = [
   { path: '/login', name: 'login', component: Login },
   { path: '/register', name: 'register', component: Register},
   { path: '/home', name: 'home', component: Home },
-  { path: '/admin', name: 'admin', component: HomeAdmin }
+  { path: '/admin', name: 'admin', component: HomeAdmin },
+  { path: '/reservations', name: 'reservations', component: Reservations }
 ]
 
 const router = createRouter({
