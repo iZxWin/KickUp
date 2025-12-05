@@ -78,13 +78,13 @@
         <div class="field-right">
           <h4 class="timeslots-title">Available Time Slots</h4>
           <div class="timeslots-grid">
-            <button class="timeslot-btn" :class="{ selected: selectedSlot === '12:00-13:00' }" @click="selectSlot('12:00-13:00')">12:00 - 13:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlot === '14:00-15:00' }" @click="selectSlot('14:00-15:00')">14:00 - 15:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlot === '15:00-16:00' }" @click="selectSlot('15:00-16:00')">15:00 - 16:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlot === '16:00-17:00' }" @click="selectSlot('16:00-17:00')">16:00 - 17:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlot === '17:00-18:00' }" @click="selectSlot('17:00-18:00')">17:00 - 18:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '12:00-13:00' }" @click="selectSlot(field.id_field, '12:00-13:00')">12:00 - 13:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '14:00-15:00' }" @click="selectSlot(field.id_field, '14:00-15:00')">14:00 - 15:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '15:00-16:00' }" @click="selectSlot(field.id_field, '15:00-16:00')">15:00 - 16:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '16:00-17:00' }" @click="selectSlot(field.id_field, '16:00-17:00')">16:00 - 17:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '17:00-18:00' }" @click="selectSlot(field.id_field, '17:00-18:00')">17:00 - 18:00</button>
           </div>
-          <button class="reserve-button" @click="reserveField(field, selectedSlot)">Reserve Selected Slot</button>
+          <button class="reserve-button" @click="reserveField(field, selectedSlots[field.id_field])">Reserve Selected Slot</button>
         </div>
       </div>
     </div>
@@ -119,7 +119,7 @@ export default {
       searchResults: [], 
       searchAttempted: false,
 
-      selectedSlot: null
+      selectedSlots: {} // Track selected slot per field
     }
   },
   
@@ -130,8 +130,8 @@ export default {
   },
 
   methods: {
-    selectSlot(slot) {
-        this.selectedSlot = slot;
+    selectSlot(fieldId, slot) {
+        this.selectedSlots[fieldId] = slot;
     },
 
     // --- Calendar Logic ---
@@ -230,7 +230,7 @@ export default {
 
     // --- Reservation Logic ---
     async reserveField(field, timeSlotRange) {
-        if (!this.selectedSlot) {
+        if (!timeSlotRange) {
             alert('Please select a time slot first!');
             return;
         }
@@ -256,7 +256,7 @@ export default {
             await Api.post(`/fields/${field.id_field}/reservations`, payload);
             alert('Reservation successful!');
             this.handleSearch(); 
-            this.selectedSlot = null; // Reset selection
+            delete this.selectedSlots[field.id_field]; // Reset selection for this field
 
         } catch (error) {
             console.error('Reservation failed:', error);
