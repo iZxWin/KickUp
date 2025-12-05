@@ -108,6 +108,9 @@ export default {
   width: 100%;
   padding: 0 20px;
 }
+</style>
+
+<style src="../assets/home.css">
 
 .calendar-container {
   width: 85%;
