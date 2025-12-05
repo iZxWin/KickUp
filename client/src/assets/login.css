@@ -304,3 +304,176 @@ body {
   background: #fef2f2;
   border-radius: 8px;
 }
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .left {
+    width: 35%;
+    padding: 3rem;
+  }
+
+  .right {
+    width: 65%;
+    padding: 3rem;
+    padding-left: 80px;
+  }
+
+  .left-content h2,
+  .left-content .app-name {
+    font-size: 2.8rem;
+  }
+
+  .left-content p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth {
+    flex-direction: column;
+  }
+
+  .left {
+    width: 100%;
+    height: auto;
+    min-height: 40vh;
+    padding: 2.5rem 2rem;
+    border-radius: 0;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-top-right-radius: 0;
+  }
+
+  .left-content {
+    gap: 1.5rem;
+  }
+
+  .left-content h2,
+  .left-content .app-name {
+    font-size: 2.5rem;
+  }
+
+  .left-content p {
+    font-size: 0.95rem;
+  }
+
+  .register-btn {
+    padding: 0.8rem 2rem;
+    font-size: 0.9rem;
+  }
+
+  .right {
+    width: 100%;
+    height: auto;
+    min-height: 60vh;
+    padding: 3rem 2rem;
+    padding-left: 2rem;
+  }
+
+  .right h3 {
+    font-size: 1.8rem;
+  }
+
+  .right p {
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .input-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .forgot {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .left {
+    min-height: 35vh;
+    padding: 2rem 1.5rem;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+  }
+
+  .left-content h2,
+  .left-content .app-name {
+    font-size: 2rem;
+  }
+
+  .left-content p {
+    font-size: 0.9rem;
+  }
+
+  .register-btn {
+    padding: 0.75rem 1.8rem;
+    font-size: 0.85rem;
+  }
+
+  .right {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .right h3 {
+    font-size: 1.6rem;
+  }
+
+  .right p {
+    font-size: 0.85rem;
+  }
+
+  .input-group input {
+    padding: 12px 12px 12px 42px;
+    font-size: 0.9rem;
+  }
+
+  .input-group i {
+    left: 14px;
+    font-size: 1rem;
+  }
+
+  .login-btn {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .social-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .social-icon i {
+    font-size: 1.1rem;
+  }
+
+  .social-text {
+    font-size: 0.8rem;
+    margin: 1.5rem 0 1rem 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .left {
+    padding: 1.5rem 1rem;
+  }
+
+  .left-content h2,
+  .left-content .app-name {
+    font-size: 1.8rem;
+  }
+
+  .right {
+    padding: 2rem 1rem;
+  }
+
+  .right h3 {
+    font-size: 1.4rem;
+  }
+
+  .input-group,
+  .login-btn,
+  .social-text {
+    max-width: 100%;
+  }
+}
