@@ -3,32 +3,78 @@
     <div class="stadium-banner">
       <img src="/stadium5.png" alt="Stadium" class="stadium-image" />
       <div class="banner-text">Your next match starts here</div>
-      <div class ="banner-subtext">search and book your field in just a few clicks!</div>
+      <div class="banner-subtext">search and book your field in just a few clicks!</div>
     </div>
-  
-    <div class= "calendar-container">
-      <!-- Leo is implementing this -->
-      <p>Calender Placeholder</p>
+
+    <div class="calendar-container">
+      <h2>Find a Field</h2>
+
+      <div class="filter-inputs simplified">
+        <select v-model="location">
+          <option value="">Any Location</option>
+          <option value="Heden 1">Heden 1</option>
+          <option value="Heden 2">Heden 2</option>
+          <option value="Heden 3">Heden 3</option>
+          <option value="Heden 4">Heden 4</option>
+        </select>
+
+        <select v-model="size">
+          <option value="">Any Size</option>
+          <option value="football_5">5 vs 5</option>
+          <option value="football_7">7 vs 7</option>
+          <option value="football_11">11 vs 11</option>
+        </select>
+
+        <select v-model="type">
+          <option value="">Any Surface</option>
+          <option value="synthetic">Synthetic Grass</option>
+          <option value="grass">Natural Grass</option>
+        </select>
+      </div>
+
+      <div class="calendar-widget">
+        <div class="calendar-header">
+          <button @click="prevMonth">&lt;</button>
+          <h3>{{ currentMonthYear }}</h3>
+          <button @click="nextMonth">&gt;</button>
+        </div>
+
+        <div class="days-of-week">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+
+        <div class="days-grid">
+          <div 
+            v-for="(day, index) in calendarDays" 
+            :key="index"
+            :class="['day-cell', { 'is-selected': isSelected(day), 'is-disabled': !day || isPastDay(day) }]"
+            @click="selectDate(day)"
+          >
+            {{ day ? day.getDate() : '' }}
+          </div>
+        </div>
+      </div>
+      
+      <button class="search-button" @click="handleSearch">Search Fields</button>
     </div>
-  
-    <div class="fields-container">
-      <h2 class="search-results-title">Search results for Friday, 5 December</h2>
-      <div class="field-card">
-        <!-- Left Section -->
+
+    <div v-if="searchResults.length > 0" class="fields-container">
+      <h3 class="search-results-title">Results for {{ formatSelectedDate(selectedDate) }}</h3>
+      
+      <div v-for="field in searchResults" :key="field.id_field" class="field-card">
         <div class="field-left">
-          <img src="/field1.webp" alt="Field-1" class="field-image" />
+          <img src="/field1.webp" alt="Field Image" class="field-image">
           <div class="field-details">
-            <p class="field-title">Heden, Göteborg</p>
-            <p class="field-detail">Type: Grass</p>
-            <p class="field-detail">Size: 7-7</p>
+            <p class="field-title">{{ field.name }}</p>
             <p class="field-location">
-              <i class="fa-solid fa-location-dot"></i>
-              Heden 1
+               <i class="fas fa-map-marker-alt"></i> {{ field.location }}
             </p>
+            <p class="field-detail">Type: {{ field.type }}</p>
+            <p class="field-detail">Size: {{ formatSizeDisplay(field.size) }}</p>
+            <p class="field-detail">Price: {{ field.base_price }} Kr</p>
           </div>
         </div>
         
-        <!-- Right Section -->
         <div class="field-right">
           <h4 class="timeslots-title">Available Time Slots</h4>
           <div class="timeslots-grid">
@@ -38,220 +84,195 @@
             <button class="timeslot-btn" :class="{ selected: selectedSlot === '16:00-17:00' }" @click="selectSlot('16:00-17:00')">16:00 - 17:00</button>
             <button class="timeslot-btn" :class="{ selected: selectedSlot === '17:00-18:00' }" @click="selectSlot('17:00-18:00')">17:00 - 18:00</button>
           </div>
+          <button class="reserve-button" @click="reserveField(field, selectedSlot)">Reserve Selected Slot</button>
         </div>
       </div>
+    </div>
+    
+    <div v-else-if="searchAttempted" class="fields-container">
+      <h3 class="search-results-title">No fields found.</h3>
+      <p style="padding-left: 1rem;">Try changing your location, size, or date.</p>
     </div>
 
   </div>
 </template>
 
 <script>
-// @ is an alias to /src
 import { Api } from '@/Api'
 
 export default {
   name: 'home',
   data() {
     return {
-      message: 'none',
+      // Filter State
+      location: '',
+      type: '', 
+      size: '',
+
+      // Calendar State
+      selectedDate: null, 
+      currentDate: new Date(),
+      calendarDays: [],
+      today: new Date(), 
+
+      // Search Results
+      searchResults: [], 
+      searchAttempted: false,
+
       selectedSlot: null
     }
   },
+  
+  computed: {
+    currentMonthYear() {
+        return this.currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    }
+  },
+
   methods: {
     selectSlot(slot) {
-      this.selectedSlot = slot;
+        this.selectedSlot = slot;
+    },
+
+    // --- Calendar Logic ---
+    generateCalendarDays() {
+        this.calendarDays = [];
+        const date = this.currentDate;
+        
+        const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+        const startDay = firstDayOfMonth.getDay(); 
+        const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+        
+        for (let i = 0; i < startDay; i++) {
+            this.calendarDays.push(null);
+        }
+        
+        for (let day = 1; day <= lastDay; day++) {
+            this.calendarDays.push(new Date(date.getFullYear(), date.getMonth(), day));
+        }
+    },
+    
+    prevMonth() {
+        if (this.currentDate.getMonth() <= this.today.getMonth() && this.currentDate.getFullYear() <= this.today.getFullYear()) {
+            return;
+        }
+        this.currentDate = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth() - 1, 1);
+        this.generateCalendarDays();
+    },
+    
+    nextMonth() {
+        this.currentDate = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth() + 1, 1);
+        this.generateCalendarDays();
+    },
+    
+    isPastDay(day) {
+        if (!day) return false;
+        const todayNoTime = new Date(this.today.getFullYear(), this.today.getMonth(), this.today.getDate());
+        return day < todayNoTime;
+    },
+
+    selectDate(day) {
+        if (day && !this.isPastDay(day)) {
+            this.selectedDate = day; 
+        }
+    },
+    
+    isSelected(day) {
+        if (!day || !this.selectedDate) return false;
+        return day.toDateString() === this.selectedDate.toDateString();
+    },
+
+    // --- Formatting Helpers ---
+    formatDateForApi(date) {
+        if (!date) return '';
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    },
+    
+    formatSelectedDate(date) {
+        if (!date) return 'a selected date';
+        return date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    },
+
+    formatSizeDisplay(sizeString) {
+        if (sizeString === 'football_5') return '5 vs 5';
+        if (sizeString === 'football_7') return '7 vs 7';
+        if (sizeString === 'football_11') return '11 vs 11';
+        return sizeString;
+    },
+    
+    // --- API Interaction ---
+    async handleSearch() {
+        this.searchAttempted = true;
+        this.searchResults = []; 
+
+        if (!this.selectedDate) {
+            alert('Please select a date first!');
+            return;
+        }
+
+        const queryParams = new URLSearchParams({
+            date: this.formatDateForApi(this.selectedDate),
+            location: this.location,
+            type: this.type,
+            size: this.size
+        }).toString();
+
+        try {
+            const response = await Api.get(`/fields?${queryParams}`);
+            this.searchResults = response.data; 
+        } catch (error) {
+            console.error('Error fetching fields:', error);
+        }
+    },
+
+    // --- Reservation Logic ---
+    async reserveField(field, timeSlotRange) {
+        if (!this.selectedSlot) {
+            alert('Please select a time slot first!');
+            return;
+        }
+
+        if (!confirm(`Do you want to book ${field.name} during ${timeSlotRange} for ${field.base_price} Kr?`)) {
+            return;
+        }
+
+        const [start, end] = timeSlotRange.split('-');
+
+        const userId = 1; // Todo: Get real user ID
+
+        // 2. Create the payload using the split values
+        const payload = {
+            id_user: userId,
+            date: this.formatDateForApi(this.selectedDate),
+            start_time: start.trim(), // "12:00"
+            finish_time: end.trim(),  // "13:00"
+            total_amount: field.base_price
+        };
+
+        try {
+            await Api.post(`/fields/${field.id_field}/reservations`, payload);
+            alert('Reservation successful!');
+            this.handleSearch(); 
+            this.selectedSlot = null; // Reset selection
+
+        } catch (error) {
+            console.error('Reservation failed:', error);
+            if (error.response && error.response.status === 409) {
+                alert('Sorry, this time slot was just booked by someone else.');
+            } else {
+                alert('An error occurred while making the reservation.');
+            }
+        }
     }
+  },
+  
+  mounted() {
+    this.generateCalendarDays();
   }
 }
 </script>
 
-<style>
-.stadium-banner {
-  position: relative;
-  width: 100%;
-  height: 55vh;
-  overflow: visible;
-  margin-bottom: 0;
-}
-
-.stadium-image {
-  width: 100%;
-  height: 80%;
-  object-fit: cover;  
-  object-position: center;
-}
-
-.banner-text {
-  position: absolute;
-  top: 30%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
-  font-size: 4rem;
-  font-weight: bold;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  text-align: center;
-  width: 100%;
-  padding: 0 20px;
-}
-
-.banner-subtext {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
-  font-size: 1.5rem;
-  font-weight: bold;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  text-align: center;
-  width: 100%;
-  padding: 0 20px;
-}
-
-.calendar-container {
-  width: 85%;
-  max-width: 1200px;
-  height: 350px;
-  margin: -120px auto 3rem auto;
-  background-color: white;
-  border: 2px solid #e0e0e0;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  padding: 20px;
-  position: relative;
-  z-index: 10;
-}
-
-.fields-container {
-  width: 95%;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.search-results-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #4f4e4e;
-  margin-bottom: 1rem;
-  text-align: left;
-  padding-left: 1rem;
-}
-
-.field-card {
-  display: flex;
-  background: white;
-  border: 2px solid #e0e0e0;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-}
-
-.field-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-
-/* Left Section */
-.field-left {
-  flex: 1;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.field-image {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
-.field-details {
-  padding: 0;
-  text-align: left;
-}
-
-.field-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin-bottom: 0.5rem;
-}
-
-.field-detail {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin-bottom: 0.3rem;
-}
-
-.field-location {
-  font-size: 0.85rem;
-  color: #22c55e;
-  margin-top: 0.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 600;
-}
-
-.field-location i {
-  font-size: 1rem;
-}
-
-/* Right Section */
-.field-right {
-  flex: 1;
-  padding: 1rem;
-  background-color: #fafafa;
-  border-left: 2px solid #e0e0e0;
-}
-
-.timeslots-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin-bottom: 0.7rem;
-}
-
-.timeslots-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.6rem;
-}
-
-.timeslot-btn {
-  padding: 0.5rem 0.8rem;
-  border: 2px solid #22c55e;
-  background-color: white;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #22c55e;
-  transition: all 0.3s ease;
-}
-
-.timeslot-btn:hover {
-  border-color: #22c55e;
-  background-color: #f0fdf4;
-  color: #22c55e;
-  transform: translateY(-2px);
-}
-
-.timeslot-btn.selected {
-  background-color: #22c55e;
-  border-color: #22c55e;
-  color: white;
-}
-
-.timeslot-btn:active {
-  transform: translateY(0);
-}
-
-</style>
+<style src="../assets/home.css"></style>
