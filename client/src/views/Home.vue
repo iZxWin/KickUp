@@ -32,11 +32,11 @@
         <div class="field-right">
           <h4 class="timeslots-title">Available Time Slots</h4>
           <div class="timeslots-grid">
-            <button class="timeslot-btn">12:00 - 13:00</button>
-            <button class="timeslot-btn">14:00 - 15:00</button>
-            <button class="timeslot-btn">15:00 - 16:00</button>
-            <button class="timeslot-btn">16:00 - 17:00</button>
-            <button class="timeslot-btn">17:00 - 18:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlot === '12:00-13:00' }" @click="selectSlot('12:00-13:00')">12:00 - 13:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlot === '14:00-15:00' }" @click="selectSlot('14:00-15:00')">14:00 - 15:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlot === '15:00-16:00' }" @click="selectSlot('15:00-16:00')">15:00 - 16:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlot === '16:00-17:00' }" @click="selectSlot('16:00-17:00')">16:00 - 17:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedSlot === '17:00-18:00' }" @click="selectSlot('17:00-18:00')">17:00 - 18:00</button>
           </div>
         </div>
       </div>
@@ -53,11 +53,14 @@ export default {
   name: 'home',
   data() {
     return {
-      message: 'none'
+      message: 'none',
+      selectedSlot: null
     }
   },
   methods: {
-    
+    selectSlot(slot) {
+      this.selectedSlot = slot;
+    }
   }
 }
 </script>
@@ -224,13 +227,13 @@ export default {
 
 .timeslot-btn {
   padding: 0.5rem 0.8rem;
-  border: 2px solid #e0e0e0;
+  border: 2px solid #22c55e;
   background-color: white;
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #666;
+  color: #22c55e;
   transition: all 0.3s ease;
 }
 
@@ -239,6 +242,12 @@ export default {
   background-color: #f0fdf4;
   color: #22c55e;
   transform: translateY(-2px);
+}
+
+.timeslot-btn.selected {
+  background-color: #22c55e;
+  border-color: #22c55e;
+  color: white;
 }
 
 .timeslot-btn:active {
