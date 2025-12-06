@@ -8,11 +8,14 @@
     <nav class="nav-center">
       <a @click="$router.push('/home')" :class="{ active: $route.path === '/home' }">Home</a>
       <a @click="$router.push('/reservations')" :class="{ active: $route.path === '/reservations' }">My Reservations</a>
-      <a @click="$router.push('/contact')" :class="{ active: $route.path === '/contact' }">Contact</a>
+      <a @click="$router.push('/about-us')" :class="{ active: $route.path === '/about-us' }">About us</a>
     </nav>
 
     <div class="nav-right">
-      <button class="logout-btn" @click="logout">Logout</button>
+      <button class="logout-btn" @click="logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+      </button>
     </div>
   </header>
 </template>
