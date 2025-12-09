@@ -14,7 +14,7 @@
     <div class="nav-right">
       <button class="logout-btn" @click="logout">
         <i class="fa-solid fa-right-from-bracket"></i>
-        Logout
+        <span>Logout</span>
       </button>
     </div>
   </header>

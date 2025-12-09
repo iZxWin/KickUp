@@ -1,0 +1,117 @@
+.about-us {
+    min-height: 100vh;
+    background: #ffffff;
+    padding: 40px 20px;
+    font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+
+.about-us h1 {
+    text-align: center;
+    color: #1a1a1a;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    letter-spacing: -0.5px;
+    padding-bottom: 15px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.programmer-card {
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    background: white;
+    height: 100%;
+}
+
+.programmer-card:hover {
+    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.15);
+    border-color: #22c55e;
+}
+
+.programmer-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: 50% 60%;
+    border-bottom: 2px solid #e8e8e8;
+}
+
+.programmer-img2 {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: 0% 35%;
+    border-bottom: 2px solid #e8e8e8;
+}
+
+.programmer-img3 {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: 0% 20%;
+    border-bottom: 2px solid #e8e8e8;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-title {
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.card-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #22c55e;
+}
+
+.card-text {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+.flags {
+    font-size: 1.5rem;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+@media (max-width: 992px) {
+    .about-us h1 {
+        font-size: 2rem;
+        margin-bottom: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-us {
+        padding: 30px 15px;
+    }
+
+    .about-us h1 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+    
+    .card-body {
+        padding: 18px;
+    }
+
+    .programmer-img {
+        height: 240px;
+    }
+}

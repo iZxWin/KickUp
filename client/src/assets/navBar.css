@@ -56,13 +56,14 @@
 .nav-center a {
   color: #1a1a1a;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease;
   padding: 8px 16px;
   border-radius: 8px;
   position: relative;
+  opacity: 0.7;
 }
 
 .nav-center a::after {
@@ -81,6 +82,7 @@
 .nav-center a:hover {
   color: #22c55e;
   background-color: rgba(34, 197, 94, 0.08);
+  opacity: 1;
 }
 
 .nav-center a:hover::after {
@@ -90,7 +92,7 @@
 /* Active link style */
 .nav-center a.active {
   color: #22c55e;
-  font-weight: 600;
+  opacity: 1;
 }
 
 .nav-center a.active::after {
@@ -133,4 +135,72 @@
 .logout-btn:active {
   transform: translateY(0);
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 20px;
+  }
+
+  .nav-left {
+    margin-left: 0;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-center {
+    gap: 15px;
+  }
+
+  .nav-center a {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .logout-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    margin-right: 0;
+  }
+
+  .logout-btn span {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .logo-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nav-center {
+    gap: 8px;
+  }
+
+  .nav-center a {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+
+  .logout-btn {
+    padding: 8px 12px;
+    gap: 0;
+  }
 }
