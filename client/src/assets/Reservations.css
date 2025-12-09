@@ -17,6 +17,7 @@ h2 {
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   border-radius: 8px;
   overflow: hidden;
+  min-height: 400px;
 }
 
 .reservations-table thead {
@@ -66,4 +67,21 @@ h2 {
 
 .cancel-btn i {
   font-size: 14px;
+}
+
+.loading-row td {
+  padding: 60px 0;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #4CAF50;
+  font-size: 16px;
+}
+
+.loading-spinner i {
+  font-size: 32px;
 }
