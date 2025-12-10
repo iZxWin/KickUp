@@ -35,12 +35,14 @@
           <td>{{ getAmount(r.id_reservation) }}</td>
           <td>
             <button 
-              @click="cancelReservation(r.id_reservation)"
+              v-if="r._links && r._links.cancel"
+              @click="cancelReservation(r)"
               class="cancel-btn"
               title="Cancel reservation">
               <i class="fas fa-times"></i>
               Cancel
             </button>
+            <span v-else class="cannot-cancel">Cannot cancel</span>
           </td>
         </tr>
       </tbody>
@@ -97,12 +99,13 @@ export default {
       const payment = this.payments.find(p => p.id_reservation === id_reservation);
       return payment ? `${payment.amount} Kr` : "N/A";
     },
-    cancelReservation(id_reservation) {
+    cancelReservation(reservation) {
       if (!confirm("Are you sure you want to cancel this reservation?")) {
         return;
       }
 
-      Api.delete(`/reservations/${id_reservation}`)
+      // Use HATEOAS link instead of hardcoded URL
+      Api.delete(reservation._links.cancel.href)
         .then(() => {
           return Api.get("/reservations");
         })
