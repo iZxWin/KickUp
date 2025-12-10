@@ -18,7 +18,11 @@
       <h2 class="section-title">Users ({{ totalUsers }} total)</h2>
 
       <div class="table-container">
-        <table class="admin-table">
+        <div v-if="loadingUsers && users.length === 0" class="simple-loading">
+          <i class="fas fa-spinner fa-spin"></i>
+        </div>
+
+        <table v-else class="admin-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -50,10 +54,8 @@
           </tbody>
         </table>
 
-        <!-- Loading indicator -->
-        <div v-if="loadingUsers" class="loading-indicator">
+        <div v-if="loadingUsers && users.length > 0" class="simple-loading-small">
           <i class="fas fa-spinner fa-spin"></i>
-          Loading more users...
         </div>
 
         <!-- Intersection observer target -->
@@ -228,7 +230,9 @@ export default {
       this.loadingUsers = true;
       
       try {
-        const response = await Api.get(`/users?page=${page}&limit=10`);
+        
+        await new Promise(resolve => setTimeout(resolve, 500));
+        const response = await Api.get(`/users?page=${page}&limit=5`);
         const { users, pagination } = response.data;
         
         if (append) {

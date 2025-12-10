@@ -237,6 +237,34 @@ hr {
   position: relative;
 }
 
+/* Simple loading indicator */
+.simple-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.simple-loading i {
+  font-size: 3rem;
+  color: #22c55e;
+  animation: spin 1s linear infinite;
+}
+
+/* Small loading for infinite scroll */
+.simple-loading-small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.simple-loading-small i {
+  font-size: 1.5rem;
+  color: #22c55e;
+  animation: spin 1s linear infinite;
+}
+
 .loading-indicator {
   display: flex;
   align-items: center;
@@ -274,7 +302,7 @@ hr {
   margin-top: 10px;
 }
 
-/* Responsive adjustments for infinite scroll */
+/* Responsive adjustments for infinite scroll only */
 @media (max-width: 768px) {
   .loading-indicator {
     padding: 15px;
