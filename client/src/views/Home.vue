@@ -94,14 +94,26 @@
       <p style="padding-left: 1rem;">Try changing your location, size, or date.</p>
     </div>
 
+    <!-- Payment Modal -->
+    <PaymentModal 
+      :isVisible="showPaymentModal"
+      :reservationData="pendingReservation"
+      @close="closePaymentModal"
+      @payment-success="handlePaymentSuccess"
+    />
+
   </div>
 </template>
 
 <script>
 import { Api } from '@/Api'
+import PaymentModal from '@/views/PaymentModal.vue'
 
 export default {
   name: 'home',
+  components: {
+    PaymentModal
+  },
   data() {
     return {
       // Filter State
@@ -121,7 +133,11 @@ export default {
 
       // Global selection - only one slot can be selected at a time
       selectedFieldId: null,
-      selectedTimeSlot: null
+      selectedTimeSlot: null,
+
+      // Payment Modal State
+      showPaymentModal: false,
+      pendingReservation: {}
     }
   },
   
@@ -242,12 +258,6 @@ export default {
             return;
         }
 
-        if (!confirm(`Do you want to book field ${field.location} during ${timeSlotRange} for ${field.base_price} Kr?`)) {
-            return;
-        }
-
-        const [start, end] = timeSlotRange.split('-');
-
         // Get the user ID from localStorage
         const userData = localStorage.getItem('user');
         if (!userData) {
@@ -259,30 +269,100 @@ export default {
         const user = JSON.parse(userData);
         const userId = user.id_user;
 
-        // 2. Create the payload using the split values
-        const payload = {
-            id_user: userId,
-            date: this.formatDateForApi(this.selectedDate),
-            start_time: start.trim(), // "12:00"
-            finish_time: end.trim(),  // "13:00"
-            total_amount: field.base_price
-        };
+        // Show confirmation dialog
+        if (!confirm(`Do you want to book field ${field.location} during ${timeSlotRange} for ${field.base_price} Kr?`)) {
+            return;
+        }
 
         try {
-            await Api.post(`/fields/${field.id_field}/reservations`, payload);
-            alert('Reservation successful!');
-            // Clear the global selection
+            // Check availability by attempting to create the reservation first
+            const [start, end] = timeSlotRange.split('-');
+            const reservationPayload = {
+                id_user: userId,
+                date: this.formatDateForApi(this.selectedDate),
+                start_time: start.trim(),
+                finish_time: end.trim(),
+                total_amount: field.base_price || 500
+            };
+            const reservationResponse = await Api.post(`/fields/${field.id_field}/reservations`, reservationPayload);
+          
+            this.pendingReservation = {
+                fieldId: field.id_field,
+                fieldName: field.name,
+                location: field.location,
+                date: this.formatSelectedDate(this.selectedDate),
+                timeSlot: timeSlotRange,
+                totalAmount: field.base_price || 500,
+                userId: userId,
+                apiDate: this.formatDateForApi(this.selectedDate),
+                startTime: start.trim(),
+                finishTime: end.trim(),
+                reservationId: reservationResponse.data.id_reservation // Store the reservation ID
+            };
+
+            // Show payment modal
+            this.showPaymentModal = true;
+            
+        } catch (error) {
+            console.error('Reservation check failed:', error);
+            if (error.response && error.response.status === 409) {
+                alert('Sorry, this time slot was just booked by someone else. Please select another time.');
+            } else {
+                alert('An error occurred while checking availability. Please try again.');
+            }
+            // Refresh the search results to show updated availability
+            this.handleSearch();
+        }
+    },
+
+    closePaymentModal() {
+        this.showPaymentModal = false;
+        this.pendingReservation = {};
+    },
+
+    async handlePaymentSuccess(paymentDetails) {
+        
+        try {
+            const reservationId = this.pendingReservation.reservationId;
+            
+            const methodMap = {
+                'credit': 'credit_card',
+                'debit': 'debit_card', 
+                'apple': 'apple_pay'
+            };
+            
+            const amount = this.pendingReservation.totalAmount;
+            
+            const paymentPayload = {
+                id_reservation: reservationId,
+                amount: amount,
+                method: methodMap[paymentDetails.method]
+            };
+            
+            const paymentResponse = await Api.post('/payments/pay', paymentPayload);
+            alert(`Payment successful! Your reservation has been confirmed.`);
+            
+            // Clear selections and refresh
             this.selectedFieldId = null;
             this.selectedTimeSlot = null;
-            this.handleSearch(); 
+            this.handleSearch();
 
         } catch (error) {
-            console.error('Reservation failed:', error);
-            if (error.response && error.response.status === 409) {
-                alert('Sorry, this time slot was just booked by someone else.');
+            console.error('Full error object:', error);
+            
+            if (error.response) {
+                console.error('Error status:', error.response.status);
+                console.error('Error data:', error.response.data);
+                
+                if (error.response.status === 404) {
+                    alert('Reservation not found. Please try making a new reservation.');
+                } else {
+                    alert(`Payment failed: ${error.response.data.message || 'An error occurred while processing payment.'}`);
+                }
             } else {
-                alert('An error occurred while making the reservation.');
+                alert('Network error. Please check your connection and try again.');
             }
+            this.handleSearch();
         }
     }
   },
