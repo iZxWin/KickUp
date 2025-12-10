@@ -5,23 +5,23 @@ function buildReservationLinks(reservation) {
 
   return {
     self: {
-      href: `/api/reservations/${id_reservation}`,
+      href: `/reservations/${id_reservation}`,
       method: 'GET'
     },
     update: {
-      href: `/api/reservations/${id_reservation}`,
+      href: `/reservations/${id_reservation}`,
       method: 'PATCH'
     },
     cancel: {
-      href: `/api/reservations/${id_reservation}`,
+      href: `/reservations/${id_reservation}`,
       method: 'DELETE'
     },
     field: {
-      href: `/api/fields/${id_field}`,
+      href: `/fields/${id_field}`,
       method: 'GET'
     },
     user: {
-      href: `/api/users/${id_user}`,
+      href: `/users/${id_user}`,
       method: 'GET'
     }
   };
