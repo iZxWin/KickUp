@@ -17,7 +17,6 @@ h2 {
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   border-radius: 8px;
   overflow: hidden;
-  min-height: 400px;
 }
 
 .reservations-table thead {
@@ -27,9 +26,10 @@ h2 {
 
 .reservations-table th,
 .reservations-table td {
-  padding: 12px 15px;
+  padding: 16px 12px;
   text-align: center;
   border-bottom: 1px solid #ddd;
+  vertical-align: middle;
 }
 
 .reservations-table th {
@@ -85,3 +85,20 @@ h2 {
 .loading-spinner i {
   font-size: 32px;
 }
+
+.reservations-table tbody {
+  min-height: auto;
+}
+
+.reservations-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.no-reservations {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-style: italic;
+}
+
+

@@ -78,13 +78,13 @@
         <div class="field-right">
           <h4 class="timeslots-title">Available Time Slots</h4>
           <div class="timeslots-grid">
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '12:00-13:00' }" @click="selectSlot(field.id_field, '12:00-13:00')">12:00 - 13:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '14:00-15:00' }" @click="selectSlot(field.id_field, '14:00-15:00')">14:00 - 15:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '15:00-16:00' }" @click="selectSlot(field.id_field, '15:00-16:00')">15:00 - 16:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '16:00-17:00' }" @click="selectSlot(field.id_field, '16:00-17:00')">16:00 - 17:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '17:00-18:00' }" @click="selectSlot(field.id_field, '17:00-18:00')">17:00 - 18:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '12:00-13:00' }" @click="selectSlot(field.id_field, '12:00-13:00')">12:00 - 13:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '14:00-15:00' }" @click="selectSlot(field.id_field, '14:00-15:00')">14:00 - 15:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '15:00-16:00' }" @click="selectSlot(field.id_field, '15:00-16:00')">15:00 - 16:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '16:00-17:00' }" @click="selectSlot(field.id_field, '16:00-17:00')">16:00 - 17:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '17:00-18:00' }" @click="selectSlot(field.id_field, '17:00-18:00')">17:00 - 18:00</button>
           </div>
-          <button class="reserve-button" @click="reserveField(field, selectedSlots[field.id_field])">Reserve Selected Slot</button>
+          <button class="reserve-button" @click="reserveField(field, selectedFieldId === field.id_field ? selectedTimeSlot : null)">Reserve Selected Slot</button>
         </div>
       </div>
     </div>
@@ -119,7 +119,9 @@ export default {
       searchResults: [], 
       searchAttempted: false,
 
-      selectedSlots: {} // Track selected slot per field
+      // Global selection - only one slot can be selected at a time
+      selectedFieldId: null,
+      selectedTimeSlot: null
     }
   },
   
@@ -131,7 +133,9 @@ export default {
 
   methods: {
     selectSlot(fieldId, slot) {
-        this.selectedSlots[fieldId] = slot;
+        // Clear any previous selection and set new one
+        this.selectedFieldId = fieldId;
+        this.selectedTimeSlot = slot;
     },
 
     // --- Calendar Logic ---
@@ -207,6 +211,9 @@ export default {
     async handleSearch() {
         this.searchAttempted = true;
         this.searchResults = []; 
+        // Clear all previous slot selections when doing a new search
+        this.selectedFieldId = null;
+        this.selectedTimeSlot = null;
 
         if (!this.selectedDate) {
             alert('Please select a date first!');
@@ -235,13 +242,22 @@ export default {
             return;
         }
 
-        if (!confirm(`Do you want to book ${field.name} during ${timeSlotRange} for ${field.base_price} Kr?`)) {
+        if (!confirm(`Do you want to book field ${field.location} during ${timeSlotRange} for ${field.base_price} Kr?`)) {
             return;
         }
 
         const [start, end] = timeSlotRange.split('-');
 
-        const userId = 1; // Todo: Get real user ID
+        // Get the user ID from localStorage
+        const userData = localStorage.getItem('user');
+        if (!userData) {
+            alert('Please log in to make a reservation.');
+            this.$router.push('/login');
+            return;
+        }
+
+        const user = JSON.parse(userData);
+        const userId = user.id_user;
 
         // 2. Create the payload using the split values
         const payload = {
@@ -255,8 +271,10 @@ export default {
         try {
             await Api.post(`/fields/${field.id_field}/reservations`, payload);
             alert('Reservation successful!');
+            // Clear the global selection
+            this.selectedFieldId = null;
+            this.selectedTimeSlot = null;
             this.handleSearch(); 
-            delete this.selectedSlots[field.id_field]; // Reset selection for this field
 
         } catch (error) {
             console.error('Reservation failed:', error);
@@ -271,6 +289,12 @@ export default {
   
   mounted() {
     this.generateCalendarDays();
+    
+    // Check if user is logged in
+    const userData = localStorage.getItem('user');
+    if (!userData) {
+      this.$router.push('/login');
+    }
   }
 }
 </script>

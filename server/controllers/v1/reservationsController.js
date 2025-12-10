@@ -66,10 +66,16 @@ exports.createReservation = async (req, res) => {
     }
 };
 
-// get all reservations
+// get all reservations (with optional user filter)
 exports.getAllReservations = async (req, res) => {
     try {
-        const reservations = await Reservation.find();
+        // Check if user_id query parameter is provided to filter by user
+        const filter = {};
+        if (req.query.user_id) {
+            filter.id_user = parseInt(req.query.user_id, 10);
+        }
+        
+        const reservations = await Reservation.find(filter);
         
         // Add HATEOAS links to each reservation
         const reservationsWithLinks = reservations.map(reservation => ({

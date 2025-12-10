@@ -25,6 +25,14 @@
             </div>
           </td>
         </tr>
+        <tr v-else-if="sortedReservations.length === 0" class="loading-row">
+          <td colspan="8">
+            <div class="no-reservations">
+              <i class="fas fa-calendar-times"></i>
+              You don't have any reservations yet.
+            </div>
+          </td>
+        </tr>
         <tr v-else v-for="r in sortedReservations" :key="r.id_reservation">
           <td>{{ getFieldLocation(r.id_field) }}</td>
           <td>{{ getFieldType(r.id_field) }}</td>
@@ -107,7 +115,12 @@ export default {
       // Use HATEOAS link instead of hardcoded URL
       Api.delete(reservation._links.cancel.href)
         .then(() => {
-          return Api.get("/reservations");
+          // Get the current user to filter reservations
+          const userData = localStorage.getItem('user');
+          const user = JSON.parse(userData);
+          const userId = user.id_user;
+          
+          return Api.get(`/reservations?user_id=${userId}`);
         })
         .then(response => {
           this.reservations = response.data;
@@ -121,11 +134,30 @@ export default {
 
   async mounted() {
     try {
-      this.reservations = (await Api.get("/reservations")).data;
+      // Get the current user from localStorage
+      const userData = localStorage.getItem('user');
+      if (!userData) {
+        alert('No user data found. Please log in again.');
+        this.$router.push('/login');
+        return;
+      }
+      
+      const user = JSON.parse(userData);
+      const userId = user.id_user;
+      
+      if (!userId) {
+        alert('Invalid user data. Please log in again.');
+        this.$router.push('/login');
+        return;
+      }
+      
+      // Fetch only the reservations for the current user
+      this.reservations = (await Api.get(`/reservations?user_id=${userId}`)).data;
       this.fields = (await Api.get("/fields")).data;
       this.payments = (await Api.get("/payments")).data;
     } catch (e) {
       console.error("Reservations fetch error:", e);
+      alert('Error loading reservations. Please try again.');
     } finally {
       this.loading = false;
     }
