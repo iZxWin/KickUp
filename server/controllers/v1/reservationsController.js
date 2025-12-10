@@ -70,7 +70,14 @@ exports.createReservation = async (req, res) => {
 exports.getAllReservations = async (req, res) => {
     try {
         const reservations = await Reservation.find();
-        res.json(reservations);
+        
+        // Add HATEOAS links to each reservation
+        const reservationsWithLinks = reservations.map(reservation => ({
+            ...reservation.toObject(),
+            _links: buildReservationLinks(reservation)
+        }));
+        
+        res.json(reservationsWithLinks);
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Error fetching reservations" });
