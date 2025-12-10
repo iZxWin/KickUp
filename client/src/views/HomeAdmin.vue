@@ -1,182 +1,246 @@
 <template>
-  <div class="admin-container">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-shield-alt"></i>
+        <h2>Admin Panel</h2>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button 
+          @click="section = 'users'" 
+          :class="{ active: section === 'users' }"
+          class="nav-item">
+          <i class="fas fa-users"></i>
+          <span>Users</span>
+        </button>
+        
+        <button 
+          @click="section = 'fields'" 
+          :class="{ active: section === 'fields' }"
+          class="nav-item">
+          <i class="fas fa-futbol"></i>
+          <span>Fields</span>
+        </button>
+        
+        <button 
+          @click="section = 'reservations'" 
+          :class="{ active: section === 'reservations' }"
+          class="nav-item">
+          <i class="fas fa-calendar-check"></i>
+          <span>Reservations</span>
+        </button>
+        
+        <button 
+          @click="section = 'payments'" 
+          :class="{ active: section === 'payments' }"
+          class="nav-item">
+          <i class="fas fa-credit-card"></i>
+          <span>Payments</span>
+        </button>
 
-    <h1 class="title">Admin Dashboard</h1>
+        <button 
+          @click="$router.push('/login')" 
+          class="logout-btn-admin">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </nav>
+    </aside>
 
-    <!-- nav buttons -->
-    <div class="admin-nav">
-      <button @click="section = 'users'">Users</button>
-      <button @click="section = 'fields'">Fields</button>
-      <button @click="section = 'reservations'">Reservations</button>
-      <button @click="section = 'payments'">Payments</button>
-    </div>
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="admin-container">
+        <!-- users section -->
+        <div v-if="section === 'users'">
+          <h2 class="section-title">
+            <i class="fas fa-users"></i>
+            Users Management
+            <span class="total-count">{{ totalUsers }} total</span>
+          </h2>
 
-    <hr />
+          <div class="table-container">
+            <div v-if="loadingUsers && users.length === 0" class="simple-loading">
+              <i class="fas fa-spinner fa-spin"></i>
+            </div>
 
-    <!-- users section -->
-    <div v-if="section === 'users'">
-      <h2 class="section-title">Users ({{ totalUsers }} total)</h2>
+            <table v-else class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Name</th>
+                  <th>Lastname</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
 
-      <div class="table-container">
-        <div v-if="loadingUsers && users.length === 0" class="simple-loading">
-          <i class="fas fa-spinner fa-spin"></i>
+              <tbody>
+                <tr v-for="u in users" :key="u.id_user">
+                  <td>{{ u.id_user }}</td>
+                  <td>{{ u.email }}</td>
+                  <td>
+                    <span :class="['role-badge', u.role]">
+                      {{ u.role }}
+                    </span>
+                  </td>
+                  <td>{{ u.first_name }}</td>
+                  <td>{{ u.last_name }}</td>
+                  <td>
+                    <button 
+                      @click="toggleUserRole(u.id_user, u.role)"
+                      :class="['role-btn', u.role]"
+                      :title="`Change to ${u.role === 'customer' ? 'admin' : 'customer'}`">
+                      <i class="fas fa-user-shield"></i>
+                      {{ u.role === 'customer' ? 'Make Admin' : 'Make Customer' }}
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div v-if="loadingUsers && users.length > 0" class="simple-loading-small">
+              <i class="fas fa-spinner fa-spin"></i>
+            </div>
+
+            <!-- Intersection observer target -->
+            <div ref="userScrollTrigger" class="scroll-trigger"></div>
+
+            <!-- End of list indicator -->
+            <div v-if="!hasMoreUsers && users.length > 0" class="end-indicator">
+              No more users to load
+            </div>
+          </div>
         </div>
 
-        <table v-else class="admin-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Name</th>
-              <th>Lastname</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
+        <!-- fields section -->
+        <div v-if="section === 'fields'">
+          <h2 class="section-title">
+            <i class="fas fa-futbol"></i>
+            Fields Management
+          </h2>
 
-          <tbody>
-            <tr v-for="u in users" :key="u.id_user">
-              <td>{{ u.id_user }}</td>
-              <td>{{ u.email }}</td>
-              <td>{{ u.role }}</td>
-              <td>{{ u.first_name }}</td>
-              <td>{{ u.last_name }}</td>
-              <td>
-                <button 
-                  @click="toggleUserRole(u.id_user, u.role)"
-                  class="role-btn"
-                  :title="`Change to ${u.role === 'customer' ? 'admin' : 'customer'}`">
-                  <i class="fas fa-user-shield"></i>
-                  {{ u.role === 'customer' ? 'Make Admin' : 'Make Customer' }}
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Location</th>
+                <th>Type</th>
+                <th>Size</th>
+                <th>Price</th>
+                <th>Update Price</th>
+              </tr>
+            </thead>
 
-        <div v-if="loadingUsers && users.length > 0" class="simple-loading-small">
-          <i class="fas fa-spinner fa-spin"></i>
+            <tbody>
+              <tr v-for="f in fields" :key="f.id_field">
+                <td>{{ f.id_field }}</td>
+                <td>{{ f.location }}</td>
+                <td>{{ f.type }}</td>
+                <td>{{ f.size }}</td>
+                <td>
+                  <span class="price-tag">{{ f.base_price }} Kr</span>
+                </td>
+
+                <td class="update-price-cell">
+                  <div class="price-update-container">
+                    <input type="number" v-model="f.newPrice" placeholder="New price" class="price-input"/>
+
+                    <button 
+                      @click="updatePrice(f.id_field, f.newPrice)"
+                      class="save-btn"
+                      title="Save">
+                      <i class="fas fa-check"></i>
+                    </button>
+
+                    <button 
+                      @click="f.newPrice = null"
+                      class="cancel-btn"
+                      title="Clear">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <!-- Intersection observer target -->
-        <div ref="userScrollTrigger" class="scroll-trigger"></div>
+        <!-- reservations section -->
+        <div v-if="section === 'reservations'">
+          <h2 class="section-title">
+            <i class="fas fa-calendar-check"></i>
+            Reservations Management
+          </h2>
 
-        <!-- End of list indicator -->
-        <div v-if="!hasMoreUsers && users.length > 0" class="end-indicator">
-          No more users to load
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>User Email</th>
+                <th>Field ID</th>
+                <th>Date</th>
+                <th>Start</th>
+                <th>Finish</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr v-for="r in reservations" :key="r.id_reservation">
+                <td>{{ r.id_reservation }}</td>
+                <td>{{ r.id_user }}</td>
+                <td>{{ getUserEmail(r.id_user) }}</td>
+                <td>{{ r.id_field }}</td>
+                <td>{{ formatDate(r.date) }}</td>
+                <td>{{ r.start_time }}</td>
+                <td>{{ r.finish_time }}</td>
+                <td>
+                  <span class="price-tag">{{ r.total_amount }} Kr</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- payments section -->
+        <div v-if="section === 'payments'">
+          <h2 class="section-title">
+            <i class="fas fa-credit-card"></i>
+            Payments Management
+          </h2>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Reservation ID</th>
+                <th>User Email</th>
+                <th>Amount</th>
+                <th>Method</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr v-for="p in payments" :key="p.id_payment">
+                <td>{{ p.id_payment }}</td>
+                <td>{{ getIdReservation(p.id_reservation) }}</td>
+                <td>{{ getUserEmailByPayment(p) }}</td>
+                <td>
+                  <span class="price-tag">{{ p.amount }} Kr</span>
+                </td>
+                <td>
+                  <span class="method-badge">{{ p.method }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
-
-    <!-- fields section -->
-    <div v-if="section === 'fields'">
-      <h2 class="section-title">Fields</h2>
-
-      <table class="admin-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Location</th>
-            <th>Type</th>
-            <th>Size</th>
-            <th>Price</th>
-            <th>Update Price</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr v-for="f in fields" :key="f.id_field">
-            <td>{{ f.id_field }}</td>
-            <td>{{ f.location }}</td>
-            <td>{{ f.type }}</td>
-            <td>{{ f.size }}</td>
-            <td>{{ f.base_price }} Kr</td>
-
-            <td class="update-price-cell">
-              <div class="price-update-container">
-
-                <input type="number" v-model="f.newPrice" placeholder="New price"class="price-input"/>
-
-                <button 
-                  @click="updatePrice(f.id_field, f.newPrice)"
-                  class="save-btn"
-                  title="Save" >
-                  <i class="fas fa-check"></i>
-                </button>
-
-                <button 
-                  @click="f.newPrice = null"
-                  class="cancel-btn"
-                  title="Clear" >
-                  <i class="fas fa-times"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- reservations section -->
-    <div v-if="section === 'reservations'">
-      <h2 class="section-title">Reservations</h2>
-
-      <table class="admin-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>User ID</th>
-            <th>User Email</th>
-            <th>Field ID</th>
-            <th>Date</th>
-            <th>Start</th>
-            <th>Finish</th>
-            <th>Total</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr v-for="r in reservations" :key="r.id_reservation">
-            <td>{{ r.id_reservation }}</td>
-            <td>{{ r.id_user }}</td>
-            <td>{{ getUserEmail(r.id_user) }}</td>
-            <td>{{ r.id_field }}</td>
-            <td>{{ formatDate(r.date) }}</td>
-            <td>{{ r.start_time }}</td>
-            <td>{{ r.finish_time }}</td>
-            <td>{{ r.total_amount }} Kr</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- payments section -->
-    <div v-if="section === 'payments'">
-      <h2 class="section-title">Payments</h2>
-
-      <table class="admin-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Reservation ID</th>
-            <th>User Email</th>
-            <th>Amount</th>
-            <th>Method</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr v-for="p in payments" :key="p.id_payment">
-            <td>{{ p.id_payment }}</td>
-            <td>{{ getIdReservation(p.id_reservation) }}</td>
-            <td>{{ getUserEmailByPayment(p) }}</td>
-            <td>{{ p.amount }} Kr</td>
-            <td>{{p.method}}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
+    </main>
   </div>
 </template>
 
@@ -230,7 +294,6 @@ export default {
       this.loadingUsers = true;
       
       try {
-        
         await new Promise(resolve => setTimeout(resolve, 500));
         const response = await Api.get(`/users?page=${page}&limit=5`);
         const { users, pagination } = response.data;
