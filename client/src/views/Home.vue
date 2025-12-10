@@ -78,13 +78,13 @@
         <div class="field-right">
           <h4 class="timeslots-title">Available Time Slots</h4>
           <div class="timeslots-grid">
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '12:00-13:00' }" @click="selectSlot(field.id_field, '12:00-13:00')">12:00 - 13:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '14:00-15:00' }" @click="selectSlot(field.id_field, '14:00-15:00')">14:00 - 15:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '15:00-16:00' }" @click="selectSlot(field.id_field, '15:00-16:00')">15:00 - 16:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '16:00-17:00' }" @click="selectSlot(field.id_field, '16:00-17:00')">16:00 - 17:00</button>
-            <button class="timeslot-btn" :class="{ selected: selectedSlots[field.id_field] === '17:00-18:00' }" @click="selectSlot(field.id_field, '17:00-18:00')">17:00 - 18:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '12:00-13:00' }" @click="selectSlot(field.id_field, '12:00-13:00')">12:00 - 13:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '14:00-15:00' }" @click="selectSlot(field.id_field, '14:00-15:00')">14:00 - 15:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '15:00-16:00' }" @click="selectSlot(field.id_field, '15:00-16:00')">15:00 - 16:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '16:00-17:00' }" @click="selectSlot(field.id_field, '16:00-17:00')">16:00 - 17:00</button>
+            <button class="timeslot-btn" :class="{ selected: selectedFieldId === field.id_field && selectedTimeSlot === '17:00-18:00' }" @click="selectSlot(field.id_field, '17:00-18:00')">17:00 - 18:00</button>
           </div>
-          <button class="reserve-button" @click="reserveField(field, selectedSlots[field.id_field])">Reserve Selected Slot</button>
+          <button class="reserve-button" @click="reserveField(field, selectedFieldId === field.id_field ? selectedTimeSlot : null)">Reserve Selected Slot</button>
         </div>
       </div>
     </div>
@@ -94,14 +94,26 @@
       <p style="padding-left: 1rem;">Try changing your location, size, or date.</p>
     </div>
 
+    <!-- Payment Modal -->
+    <PaymentModal 
+      :isVisible="showPaymentModal"
+      :reservationData="pendingReservation"
+      @close="closePaymentModal"
+      @payment-success="handlePaymentSuccess"
+    />
+
   </div>
 </template>
 
 <script>
 import { Api } from '@/Api'
+import PaymentModal from '@/views/PaymentModal.vue'
 
 export default {
   name: 'home',
+  components: {
+    PaymentModal
+  },
   data() {
     return {
       // Filter State
@@ -119,7 +131,13 @@ export default {
       searchResults: [], 
       searchAttempted: false,
 
-      selectedSlots: {} // Track selected slot per field
+      // Global selection - only one slot can be selected at a time
+      selectedFieldId: null,
+      selectedTimeSlot: null,
+
+      // Payment Modal State
+      showPaymentModal: false,
+      pendingReservation: {}
     }
   },
   
@@ -131,7 +149,9 @@ export default {
 
   methods: {
     selectSlot(fieldId, slot) {
-        this.selectedSlots[fieldId] = slot;
+        // Clear any previous selection and set new one
+        this.selectedFieldId = fieldId;
+        this.selectedTimeSlot = slot;
     },
 
     // --- Calendar Logic ---
@@ -207,6 +227,9 @@ export default {
     async handleSearch() {
         this.searchAttempted = true;
         this.searchResults = []; 
+        // Clear all previous slot selections when doing a new search
+        this.selectedFieldId = null;
+        this.selectedTimeSlot = null;
 
         if (!this.selectedDate) {
             alert('Please select a date first!');
@@ -235,42 +258,123 @@ export default {
             return;
         }
 
-        if (!confirm(`Do you want to book ${field.name} during ${timeSlotRange} for ${field.base_price} Kr?`)) {
+        // Get the user ID from localStorage
+        const userData = localStorage.getItem('user');
+        if (!userData) {
+            alert('Please log in to make a reservation.');
+            this.$router.push('/login');
             return;
         }
 
-        const [start, end] = timeSlotRange.split('-');
+        const user = JSON.parse(userData);
+        const userId = user.id_user;
 
-        const userId = 1; // Todo: Get real user ID
-
-        // 2. Create the payload using the split values
-        const payload = {
-            id_user: userId,
-            date: this.formatDateForApi(this.selectedDate),
-            start_time: start.trim(), // "12:00"
-            finish_time: end.trim(),  // "13:00"
-            total_amount: field.base_price
-        };
+        // Show confirmation dialog
+        if (!confirm(`Do you want to book field ${field.location} during ${timeSlotRange} for ${field.base_price} Kr?`)) {
+            return;
+        }
 
         try {
-            await Api.post(`/fields/${field.id_field}/reservations`, payload);
-            alert('Reservation successful!');
-            this.handleSearch(); 
-            delete this.selectedSlots[field.id_field]; // Reset selection for this field
+            // Check availability by attempting to create the reservation first
+            const [start, end] = timeSlotRange.split('-');
+            const reservationPayload = {
+                id_user: userId,
+                date: this.formatDateForApi(this.selectedDate),
+                start_time: start.trim(),
+                finish_time: end.trim(),
+                total_amount: field.base_price || 500
+            };
+            const reservationResponse = await Api.post(`/fields/${field.id_field}/reservations`, reservationPayload);
+          
+            this.pendingReservation = {
+                fieldId: field.id_field,
+                fieldName: field.name,
+                location: field.location,
+                date: this.formatSelectedDate(this.selectedDate),
+                timeSlot: timeSlotRange,
+                totalAmount: field.base_price || 500,
+                userId: userId,
+                apiDate: this.formatDateForApi(this.selectedDate),
+                startTime: start.trim(),
+                finishTime: end.trim(),
+                reservationId: reservationResponse.data.id_reservation // Store the reservation ID
+            };
+
+            // Show payment modal
+            this.showPaymentModal = true;
+            
+        } catch (error) {
+            console.error('Reservation check failed:', error);
+            if (error.response && error.response.status === 409) {
+                alert('Sorry, this time slot was just booked by someone else. Please select another time.');
+            } else {
+                alert('An error occurred while checking availability. Please try again.');
+            }
+            // Refresh the search results to show updated availability
+            this.handleSearch();
+        }
+    },
+
+    closePaymentModal() {
+        this.showPaymentModal = false;
+        this.pendingReservation = {};
+    },
+
+    async handlePaymentSuccess(paymentDetails) {
+        
+        try {
+            const reservationId = this.pendingReservation.reservationId;
+            
+            const methodMap = {
+                'credit': 'credit_card',
+                'debit': 'debit_card', 
+                'apple': 'apple_pay'
+            };
+            
+            const amount = this.pendingReservation.totalAmount;
+            
+            const paymentPayload = {
+                id_reservation: reservationId,
+                amount: amount,
+                method: methodMap[paymentDetails.method]
+            };
+            
+            const paymentResponse = await Api.post('/payments/pay', paymentPayload);
+            alert(`Payment successful! Your reservation has been confirmed.`);
+            
+            // Clear selections and refresh
+            this.selectedFieldId = null;
+            this.selectedTimeSlot = null;
+            this.handleSearch();
 
         } catch (error) {
-            console.error('Reservation failed:', error);
-            if (error.response && error.response.status === 409) {
-                alert('Sorry, this time slot was just booked by someone else.');
+            console.error('Full error object:', error);
+            
+            if (error.response) {
+                console.error('Error status:', error.response.status);
+                console.error('Error data:', error.response.data);
+                
+                if (error.response.status === 404) {
+                    alert('Reservation not found. Please try making a new reservation.');
+                } else {
+                    alert(`Payment failed: ${error.response.data.message || 'An error occurred while processing payment.'}`);
+                }
             } else {
-                alert('An error occurred while making the reservation.');
+                alert('Network error. Please check your connection and try again.');
             }
+            this.handleSearch();
         }
     }
   },
   
   mounted() {
     this.generateCalendarDays();
+    
+    // Check if user is logged in
+    const userData = localStorage.getItem('user');
+    if (!userData) {
+      this.$router.push('/login');
+    }
   }
 }
 </script>
