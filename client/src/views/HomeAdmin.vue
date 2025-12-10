@@ -15,39 +15,55 @@
 
     <!-- users section -->
     <div v-if="section === 'users'">
-      <h2 class="section-title">Users</h2>
+      <h2 class="section-title">Users ({{ totalUsers }} total)</h2>
 
-      <table class="admin-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Name</th>
-            <th>Lastname</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+      <div class="table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Name</th>
+              <th>Lastname</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
 
-        <tbody>
-          <tr v-for="u in users" :key="u.id_user">
-            <td>{{ u.id_user }}</td>
-            <td>{{ u.email }}</td>
-            <td>{{ u.role }}</td>
-            <td>{{ u.first_name }}</td>
-            <td>{{ u.last_name }}</td>
-            <td>
-              <button 
-                @click="toggleUserRole(u.id_user, u.role)"
-                class="role-btn"
-                :title="`Change to ${u.role === 'customer' ? 'admin' : 'customer'}`">
-                <i class="fas fa-user-shield"></i>
-                {{ u.role === 'customer' ? 'Make Admin' : 'Make Customer' }}
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+          <tbody>
+            <tr v-for="u in users" :key="u.id_user">
+              <td>{{ u.id_user }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.role }}</td>
+              <td>{{ u.first_name }}</td>
+              <td>{{ u.last_name }}</td>
+              <td>
+                <button 
+                  @click="toggleUserRole(u.id_user, u.role)"
+                  class="role-btn"
+                  :title="`Change to ${u.role === 'customer' ? 'admin' : 'customer'}`">
+                  <i class="fas fa-user-shield"></i>
+                  {{ u.role === 'customer' ? 'Make Admin' : 'Make Customer' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Loading indicator -->
+        <div v-if="loadingUsers" class="loading-indicator">
+          <i class="fas fa-spinner fa-spin"></i>
+          Loading more users...
+        </div>
+
+        <!-- Intersection observer target -->
+        <div ref="userScrollTrigger" class="scroll-trigger"></div>
+
+        <!-- End of list indicator -->
+        <div v-if="!hasMoreUsers && users.length > 0" class="end-indicator">
+          No more users to load
+        </div>
+      </div>
     </div>
 
     <!-- fields section -->
@@ -174,7 +190,13 @@ export default {
       users: [],
       fields: [],
       reservations: [],
-      payments: []
+      payments: [],
+      // Infinite scrolling state
+      currentPage: 1,
+      totalUsers: 0,
+      hasMoreUsers: true,
+      loadingUsers: false,
+      userScrollObserver: null
     };
   },
 
@@ -198,6 +220,73 @@ export default {
       }
       return "N/A";
     },
+
+    // Infinite scrolling methods
+    async loadUsers(page = 1, append = false) {
+      if (this.loadingUsers) return;
+      
+      this.loadingUsers = true;
+      
+      try {
+        const response = await Api.get(`/users?page=${page}&limit=10`);
+        const { users, pagination } = response.data;
+        
+        if (append) {
+          this.users = [...this.users, ...users];
+        } else {
+          this.users = users;
+        }
+        
+        this.totalUsers = pagination.totalUsers;
+        this.hasMoreUsers = pagination.hasNextPage;
+        this.currentPage = pagination.currentPage;
+        
+      } catch (err) {
+        console.error("Error loading users:", err);
+      } finally {
+        this.loadingUsers = false;
+      }
+    },
+
+    async loadMoreUsers() {
+      if (this.hasMoreUsers && !this.loadingUsers) {
+        await this.loadUsers(this.currentPage + 1, true);
+      }
+    },
+
+    setupInfiniteScroll() {
+      if (this.userScrollObserver) {
+        this.userScrollObserver.disconnect();
+      }
+
+      this.userScrollObserver = new IntersectionObserver(
+        (entries) => {
+          const target = entries[0];
+          if (target.isIntersecting && this.hasMoreUsers && !this.loadingUsers) {
+            this.loadMoreUsers();
+          }
+        },
+        {
+          root: null,
+          rootMargin: '100px',
+          threshold: 0.1
+        }
+      );
+
+      // Start observing when the trigger element is available
+      this.$nextTick(() => {
+        if (this.$refs.userScrollTrigger) {
+          this.userScrollObserver.observe(this.$refs.userScrollTrigger);
+        }
+      });
+    },
+
+    resetUserList() {
+      this.users = [];
+      this.currentPage = 1;
+      this.hasMoreUsers = true;
+      this.totalUsers = 0;
+    },
     updatePrice(id_field, newPrice) {
       if (!newPrice || isNaN(newPrice) || newPrice <= 0) {
         alert("Please enter a valid price.");
@@ -220,37 +309,62 @@ export default {
           alert("Failed to update price.");
         });
     },
-    toggleUserRole(id_user, currentRole) {
+    async toggleUserRole(id_user, currentRole) {
       const newRole = currentRole === 'customer' ? 'admin' : 'customer';
       
       if (!confirm(`Are you sure you want to change this user's role to ${newRole}?`)) {
         return;
       }
 
-      Api.put(`/users/${id_user}`, { role: newRole })
-        .then(() => {
-          // Refresh users data
-          return Api.get("/users");
-        })
-        .then(response => {
-          this.users = response.data;
-        })
-        .catch(err => {
-          console.error("Error updating user role:", err);
-          alert("Failed to update user role.");
+      try {
+        await Api.put(`/users/${id_user}`, { role: newRole });
+        
+        // Update the user in the current list instead of reloading everything
+        const userIndex = this.users.findIndex(u => u.id_user === id_user);
+        if (userIndex !== -1) {
+          this.users[userIndex].role = newRole;
+        }
+        
+      } catch (err) {
+        console.error("Error updating user role:", err);
+        alert("Failed to update user role.");
+      }
+    }
+  },
+
+  watch: {
+    section(newSection) {
+      if (newSection === 'users') {
+        this.$nextTick(() => {
+          this.setupInfiniteScroll();
         });
+      }
     }
   },
 
   async mounted() {
     try {
-      this.users = (await Api.get("/users")).data;
+      // Load initial users with pagination
+      await this.loadUsers(1);
+      
+      // Load other data normally
       this.fields = (await Api.get("/fields")).data;
       this.reservations = (await Api.get("/reservations")).data;
       this.payments = (await Api.get("/payments")).data;
 
+      // Setup infinite scroll for users section
+      if (this.section === 'users') {
+        this.setupInfiniteScroll();
+      }
+
     } catch (e) {
       console.error("Admin fetch error:", e);
+    }
+  },
+
+  beforeUnmount() {
+    if (this.userScrollObserver) {
+      this.userScrollObserver.disconnect();
     }
   }
 };

@@ -77,11 +77,46 @@ exports.loginUser = async (req, res) => {
   }
 };
 
-// Get all users
+// Get all users with pagination support
 exports.getAllUsers = async (req, res) => {
   try {
-    const users = await User.find();
-    res.json(users);
+    // Check if pagination parameters are provided
+    const page = parseInt(req.query.page);
+    const limit = parseInt(req.query.limit);
+    
+    // If no pagination parameters, return all users (backward compatibility)
+    if (!page && !limit) {
+      const users = await User.find().sort({ id_user: 1 });
+      return res.json(users);
+    }
+
+    // Pagination logic
+    const currentPage = page || 1;
+    const pageLimit = limit || 10;
+    const skip = (currentPage - 1) * pageLimit;
+
+    // Get total count for pagination info
+    const totalUsers = await User.countDocuments();
+    
+    // Get paginated users
+    const users = await User.find()
+      .sort({ id_user: 1 }) // Sort by id for consistent pagination
+      .skip(skip)
+      .limit(pageLimit);
+
+    const totalPages = Math.ceil(totalUsers / pageLimit);
+    const hasNextPage = currentPage < totalPages;
+
+    res.json({
+      users,
+      pagination: {
+        currentPage,
+        totalPages,
+        totalUsers,
+        hasNextPage,
+        limit: pageLimit
+      }
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Error fetching users" });

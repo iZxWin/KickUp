@@ -232,3 +232,57 @@ hr {
 .role-btn i {
   font-size: 0.9rem;
 }
+/* Infinite Scrolling Styles */
+.table-container {
+  position: relative;
+}
+
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #22c55e;
+  font-weight: 600;
+  font-size: 0.95rem;
+  gap: 10px;
+}
+
+.loading-indicator i {
+  font-size: 1.2rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.scroll-trigger {
+  height: 20px;
+  width: 100%;
+  pointer-events: none;
+}
+
+.end-indicator {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+  font-size: 0.9rem;
+  border-top: 1px solid #e8e8e8;
+  margin-top: 10px;
+}
+
+/* Responsive adjustments for infinite scroll */
+@media (max-width: 768px) {
+  .loading-indicator {
+    padding: 15px;
+    font-size: 0.9rem;
+  }
+  
+  .end-indicator {
+    padding: 15px;
+    font-size: 0.85rem;
+  }
+}
