@@ -1,8 +1,8 @@
 <template>
   <header class="navbar">
     <div class="nav-left">
-      <img src="/favicon.svg" alt="KickUp Logo" class="logo-icon" />
-      <h1 class="logo">KickUp</h1>
+      <img src="/favicon.svg" alt="KickUp Logo" class="logo-icon" @click="$router.push('/home')" />
+      <h1 @click="$router.push('/home')" class="logo">KickUp</h1>
     </div>
 
     <nav class="nav-center">
