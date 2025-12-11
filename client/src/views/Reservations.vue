@@ -34,14 +34,14 @@
           </td>
         </tr>
         <tr v-else v-for="r in sortedReservations" :key="r.id_reservation">
-          <td>{{ getFieldLocation(r.id_field) }}</td>
-          <td>{{ getFieldType(r.id_field) }}</td>
-          <td>{{ getFieldSize(r.id_field) }}</td>
-          <td>{{ formatDate(r.date) }}</td>
-          <td>{{ r.start_time }}</td>
-          <td>{{ r.finish_time }}</td>
-          <td>{{ getAmount(r.id_reservation) }}</td>
-          <td>
+          <td data-label="Location">{{ getFieldLocation(r.id_field) }}</td>
+          <td data-label="Type">{{ getFieldType(r.id_field) }}</td>
+          <td data-label="Size">{{ getFieldSize(r.id_field) }}</td>
+          <td data-label="Date">{{ formatDate(r.date) }}</td>
+          <td data-label="Start time">{{ r.start_time }}</td>
+          <td data-label="Finish time">{{ r.finish_time }}</td>
+          <td data-label="Amount">{{ getAmount(r.id_reservation) }}</td>
+          <td data-label="Actions">
             <button 
               v-if="r._links && r._links.cancel"
               @click="cancelReservation(r)"
