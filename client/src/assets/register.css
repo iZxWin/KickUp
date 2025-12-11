@@ -110,19 +110,42 @@ body {
 }
 
 /* Responsive Design */
+
+/* Large tablets and small laptops */
+@media (max-width: 1024px) {
+  .register-title .input-group {
+    max-width: 500px;
+  }
+
+  .register-title .register-btn {
+    max-width: 500px;
+  }
+}
+
+/* Tablets */
 @media (max-width: 768px) {
+  .register-title {
+    padding: 30px 20px;
+  }
+
   .register-title h2 {
-    font-size: 26px;
+    font-size: 28px;
     margin-bottom: 30px;
   }
 
   .register-title .input-group {
     padding: 30px 24px;
     max-width: 100%;
+    gap: 18px;
+  }
+
+  .register-title .input-group input {
+    font-size: 15px;
   }
 
   .register-title .register-btn {
     max-width: 100%;
+    padding: 15px 32px;
   }
 
   .register-title .error {
@@ -130,28 +153,57 @@ body {
   }
 }
 
-@media (max-width: 480px) {
+/* Large mobile devices */
+@media (max-width: 576px) {
   .register-title {
     padding: 20px 16px;
   }
 
   .register-title h2 {
-    font-size: 22px;
+    font-size: 24px;
+    margin-bottom: 25px;
   }
 
   .register-title .input-group {
-    padding: 24px 20px;
+    padding: 28px 22px;
     gap: 16px;
   }
 
   .register-title .input-group input {
-    padding: 14px 16px;
+    padding: 15px 18px;
     font-size: 14px;
   }
 
   .register-title .register-btn {
     padding: 14px 28px;
     font-size: 15px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 400px) {
+  .register-title {
+    padding: 16px 12px;
+  }
+
+  .register-title h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .register-title .input-group {
+    padding: 24px 18px;
+    gap: 14px;
+  }
+
+  .register-title .input-group input {
+    padding: 13px 16px;
+    font-size: 13px;
+  }
+
+  .register-title .register-btn {
+    padding: 13px 24px;
+    font-size: 14px;
   }
 }
 
