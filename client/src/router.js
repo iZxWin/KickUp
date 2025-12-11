@@ -27,8 +27,8 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const user = JSON.parse(localStorage.getItem("user"));
 
-  // If no user is logged in and the route is not login → redirect to login
-  if (!user && to.name !== "login") {
+  // If no user is logged in and the route is not login or register → redirect to login
+  if (!user && to.name !== "login" && to.name !== "register") {
     return next({ name: "login" });
   }
 
