@@ -3,8 +3,8 @@ const router = express.Router();
 const usersController = require("../../controllers/v1/usersController");
 
 // routes
-router.post("/users/register", usersController.registerUser);
-router.post("/users/login", usersController.loginUser);
+router.post("/users", usersController.registerUser);
+router.post("/users/sessions", usersController.loginUser);
 router.get("/users", usersController.getAllUsers);
 router.get("/users/:id", usersController.getUserById);
 router.put("/users/:id", usersController.updateUser);

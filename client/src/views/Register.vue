@@ -33,7 +33,7 @@ export default{
     methods: {
         async register() {
             try{
-                const response = await Api.post("/users/register", {
+                const response = await Api.post("/users", {
                     email: this.email,
                     first_name: this.first_name,
                     last_name: this.last_name,
