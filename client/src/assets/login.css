@@ -58,6 +58,13 @@ body {
   max-width: 400px;
 }
 
+
+.left-content .welcome-text {
+  font-size: 3.5vw;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
 .left-content h2 {
     font-size: 3.5rem;
     font-weight: 600;
@@ -67,12 +74,12 @@ body {
     white-space: nowrap; 
 }
 .left-content .app-name {
-    font-size: 3.5rem;
-    font-weight: 800;
-    margin-top: -10px;
-    letter-spacing: -0.3px;
-    display: inline-block;
-    white-space: nowrap; 
+  font-size: 3.5vw;
+  font-weight: 800;
+  margin-top: -10px;
+  letter-spacing: -0.3px;
+  display: inline-block;
+  white-space: nowrap; 
 }
 
 .left-content p {
