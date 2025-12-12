@@ -154,6 +154,7 @@
   .logo-icon {
     width: 28px;
     height: 28px;
+    margin-left: 20px;
   }
 
   .nav-center {
@@ -168,7 +169,7 @@
   .logout-btn {
     padding: 8px 16px;
     font-size: 0.8rem;
-    margin-right: 0;
+    margin-right: 20px;
   }
 
   .logout-btn span {
@@ -203,4 +204,90 @@
     padding: 8px 12px;
     gap: 0;
   }
+}
+
+@media(max-width: 425px) {
+  
+  
+  .logo-icon {
+    width: 24px;
+    height: 24px;
+    margin-left: 12px;
+  }
+  .logo {
+    display: none;
+  }
+
+  .nav-center {
+    gap: 8px;
+  }
+
+  .nav-center a {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .logout-btn {
+    margin-right: 12px;
+    gap: 0;
+  }
+  
+}
+
+@media (max-width: 375px) {
+
+  
+  .logo-icon {
+    width: 24px;
+    height: 24px;
+    margin-left: 15px;
+  }
+  .logo {
+    display: none;
+  }
+
+  .nav-center {
+    gap: 8px;
+  }
+
+  .nav-center a {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .logout-btn {
+    margin-right: 15px;
+    gap: 0;
+  }
+  
+
+}
+
+@media (max-width: 360px) {
+
+  
+  .logo-icon {
+    width: 24px;
+    height: 24px;
+    margin-left: 6px;
+  }
+  .logo {
+    display: none;
+  }
+
+  .nav-center {
+    gap: 8px;
+  }
+
+  .nav-center a {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .logout-btn {
+    margin-right: 6px;
+    gap: 0;
+  }
+  
+
 }
