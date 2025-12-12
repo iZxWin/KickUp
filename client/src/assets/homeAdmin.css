@@ -420,3 +420,116 @@
   background: #fafafa;
   border-radius: 8px;
 }
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 60px; 
+    transition: width 0.3s ease;
+  }
+
+  .sidebar-header {
+    padding: 20px 0;
+    justify-content: center; 
+  }
+
+  .sidebar-header h2,
+  .sidebar-header .banner-subtext {
+    display: none; 
+  }
+
+  .nav-item {
+    padding: 15px 0;
+    justify-content: center; 
+  }
+
+  .nav-item span:not(.badge) {
+    display: none;
+  }
+
+  .nav-item .badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 2px;
+    font-size: 0.65rem;
+  }
+
+  .logout-btn-admin {
+    width: 40px;
+    left: 10px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .main-content {
+    margin-left: 60px;
+    padding: 15px;
+  }
+
+  .admin-container {
+    padding: 15px;
+    overflow: hidden;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    margin: 0 -10px;
+  }
+
+  .admin-table th, 
+  .admin-table td {
+    padding: 8px 4px; 
+    font-size: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  .price-update-container {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .price-input {
+    width: 100%;
+    font-size: 0.8rem;
+    padding: 4px;
+  }
+
+  .save-btn, .cancel-btn {
+    width: 100%;
+    padding: 6px;
+    font-size: 0.8rem;
+  }
+  
+  .role-badge {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+
+  .logout-btn-admin span {
+    display: none;
+  }
+
+  .logout-btn-admin {
+    display: flex;          
+    justify-content: center;
+    align-items: center;
+    padding: 0; 
+    width: 40px;
+    height: 40px;     
+    border-radius: 8px;
+    left: 10px;
+  }
+
+  .logout-btn-admin i {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+}
