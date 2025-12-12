@@ -58,7 +58,7 @@ export default {
   methods: {
     async login() {
       try {
-        const response = await Api.post("/users/login", {
+        const response = await Api.post("/users/sessions", {
           email: this.email,
           password: this.password
         });

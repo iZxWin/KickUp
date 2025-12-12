@@ -63,13 +63,12 @@
 									}
 								},
 								"url": {
-									"raw": "{{base_url}}/users/register",
+									"raw": "{{base_url}}/users",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
-										"users",
-										"register"
+										"users"
 									]
 								}
 							},
@@ -110,13 +109,13 @@
 									}
 								},
 								"url": {
-									"raw": "{{base_url}}/users/login",
+									"raw": "{{base_url}}/users/sessions",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
 										"users",
-										"login"
+										"sessions"
 									]
 								}
 							},
@@ -390,13 +389,12 @@
 									}
 								},
 								"url": {
-									"raw": "{{base_url}}/users/register",
+									"raw": "{{base_url}}/users",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
-										"users",
-										"register"
+										"users"
 									]
 								}
 							},
@@ -443,13 +441,12 @@
 									"raw": "{ \r\n    \"first_name\": \"Leo\", \r\n    \"last_name\": \"Blomqvist\", \r\n    \"password\": \"Incorrect\" \r\n}"
 								},
 								"url": {
-									"raw": "{{base_url}}/users/register",
+									"raw": "{{base_url}}/users",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
-										"users",
-										"register"
+										"users"
 									]
 								}
 							},
@@ -497,13 +494,12 @@
 									}
 								},
 								"url": {
-									"raw": "{{base_url}}/users/register",
+									"raw": "{{base_url}}/users",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
-										"users",
-										"register"
+										"users"
 									]
 								}
 							},
