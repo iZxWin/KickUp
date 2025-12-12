@@ -15,7 +15,9 @@
           <option value="Heden 1">Heden 1</option>
           <option value="Heden 2">Heden 2</option>
           <option value="Heden 3">Heden 3</option>
-          <option value="Heden 4">Heden 4</option>
+          <option value="Inlag 1">Inlag 1</option>
+          <option value="Inlag 2">Inlag 2</option>
+          <option value="Inlag 3">Inlag 3</option>
         </select>
 
         <select v-model="size">
