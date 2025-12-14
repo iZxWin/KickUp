@@ -110,6 +110,7 @@
 <script>
 import { Api } from '@/Api'
 import PaymentModal from '@/views/PaymentModal.vue'
+import Swal from 'sweetalert2';
 
 export default {
   name: 'home',
@@ -150,6 +151,27 @@ export default {
   },
 
   methods: {
+
+    showSuccessToast(message) {
+      Swal.fire({
+        position: 'center',
+        icon: 'success',
+        title: message,
+        showConfirmButton: false,
+        timer: 1500
+      });
+    },
+
+    showWarningToast(message) {
+      Swal.fire({
+        position: 'center',
+        icon: 'warning',
+        title: message,
+        showConfirmButton: false,
+        timer: 2000
+      });
+    },
+
     selectSlot(fieldId, slot) {
         // Clear any previous selection and set new one
         this.selectedFieldId = fieldId;
@@ -234,7 +256,7 @@ export default {
         this.selectedTimeSlot = null;
 
         if (!this.selectedDate) {
-            alert('Please select a date first!');
+            this.showWarningToast('Please select a date first!');
             return;
         }
 
@@ -256,7 +278,7 @@ export default {
     // --- Reservation Logic ---
     async reserveField(field, timeSlotRange) {
         if (!timeSlotRange) {
-            alert('Please select a time slot first!');
+            this.showWarningToast('Please select a time slot first!');
             return;
         }
 
@@ -271,78 +293,83 @@ export default {
         const user = JSON.parse(userData);
         const userId = user.id_user;
 
-        // Show confirmation dialog
-        if (!confirm(`Do you want to book field ${field.location} during ${timeSlotRange} for ${field.base_price} Kr?`)) {
-            return;
+        const result = await Swal.fire({
+          title: 'Confirm Reservation',
+          html: `Do you want to book field <b>${field.location}</b> during <b>${timeSlotRange}</b> for <b>${field.base_price} Kr</b>?`,
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, book it!',
+          confirmButtonColor: '#22c55e',
+          cancelButtonText: 'Cancel',
+          cancelButtonColor: '#ef4444'
+        });
+        if (!result.isConfirmed) {
+          return;
         }
 
-        try {
-            // Check availability by attempting to create the reservation first
-            const [start, end] = timeSlotRange.split('-');
-            const reservationPayload = {
-                id_user: userId,
-                date: this.formatDateForApi(this.selectedDate),
-                start_time: start.trim(),
-                finish_time: end.trim(),
-                total_amount: field.base_price || 500
-            };
-            const reservationResponse = await Api.post(`/fields/${field.id_field}/reservations`, reservationPayload);
-          
-            this.pendingReservation = {
-                fieldId: field.id_field,
-                fieldName: field.name,
-                location: field.location,
-                date: this.formatSelectedDate(this.selectedDate),
-                timeSlot: timeSlotRange,
-                totalAmount: field.base_price || 500,
-                userId: userId,
-                apiDate: this.formatDateForApi(this.selectedDate),
-                startTime: start.trim(),
-                finishTime: end.trim(),
-                reservationId: reservationResponse.data.id_reservation // Store the reservation ID
-            };
+        // Prepare reservation data before payment
+        const [start, end] = timeSlotRange.split('-');
+        this.pendingReservation = {
+            fieldId: field.id_field,
+            fieldName: field.name,
+            location: field.location,
+            date: this.formatSelectedDate(this.selectedDate),
+            timeSlot: timeSlotRange,
+            totalAmount: field.base_price || 500,
+            userId: userId,
+            apiDate: this.formatDateForApi(this.selectedDate),
+            startTime: start.trim(),
+            finishTime: end.trim()
+        };
 
-            // Show payment modal
-            this.showPaymentModal = true;
-            
-        } catch (error) {
-            console.error('Reservation check failed:', error);
-            if (error.response && error.response.status === 409) {
-                alert('Sorry, this time slot was just booked by someone else. Please select another time.');
-            } else {
-                alert('An error occurred while checking availability. Please try again.');
-            }
-            // Refresh the search results to show updated availability
-            this.handleSearch();
-        }
+        // Show payment modal
+        this.showPaymentModal = true;
     },
 
     closePaymentModal() {
         this.showPaymentModal = false;
         this.pendingReservation = {};
+        // Clear selections when modal is closed without payment
+        this.selectedFieldId = null;
+        this.selectedTimeSlot = null;
     },
 
     async handlePaymentSuccess(paymentDetails) {
+        // Store reservation data locally in case modal closes
+        const reservation = paymentDetails.reservationData || this.pendingReservation;
         
         try {
-            const reservationId = this.pendingReservation.reservationId;
+            // First, create the reservation
+            const reservationPayload = {
+                id_user: reservation.userId,
+                date: reservation.apiDate,
+                start_time: reservation.startTime,
+                finish_time: reservation.finishTime,
+                total_amount: reservation.totalAmount
+            };
             
+            const reservationResponse = await Api.post(`/fields/${reservation.fieldId}/reservations`, reservationPayload);
+            const reservationId = reservationResponse.data.id_reservation;
+            
+            // Then, process the payment
             const methodMap = {
                 'credit': 'credit_card',
                 'debit': 'debit_card', 
                 'apple': 'apple_pay'
             };
             
-            const amount = this.pendingReservation.totalAmount;
-            
             const paymentPayload = {
                 id_reservation: reservationId,
-                amount: amount,
+                amount: reservation.totalAmount,
                 method: methodMap[paymentDetails.method]
             };
             
-            const paymentResponse = await Api.post('/payments/pay', paymentPayload);
-            alert(`Payment successful! Your reservation has been confirmed.`);
+            await Api.post('/payments/pay', paymentPayload);
+            
+            // Close modal only after successful payment
+            this.closePaymentModal();
+            
+            this.showSuccessToast('Payment successful! Your reservation has been confirmed.');
             
             // Clear selections and refresh
             this.selectedFieldId = null;
@@ -352,14 +379,16 @@ export default {
         } catch (error) {
             console.error('Full error object:', error);
             
+            // Close modal on error too
+            this.closePaymentModal();
+            
             if (error.response) {
-                console.error('Error status:', error.response.status);
-                console.error('Error data:', error.response.data);
-                
-                if (error.response.status === 404) {
+                if (error.response.status === 409) {
+                    alert('Sorry, this time slot was just booked by someone else. Please select another time.');
+                } else if (error.response.status === 404) {
                     alert('Reservation not found. Please try making a new reservation.');
                 } else {
-                    alert(`Payment failed: ${error.response.data.message || 'An error occurred while processing payment.'}`);
+                    alert(`Error: ${error.response.data.message || 'An error occurred while processing your reservation.'}`);
                 }
             } else {
                 alert('Network error. Please check your connection and try again.');
