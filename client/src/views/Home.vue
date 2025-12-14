@@ -303,12 +303,34 @@ export default {
           cancelButtonText: 'Cancel',
           cancelButtonColor: '#ef4444'
         });
+        
         if (!result.isConfirmed) {
           return;
         }
 
-        // Prepare reservation data before payment
+        // Check for conflicts before showing payment modal
         const [start, end] = timeSlotRange.split('-');
+        const hasConflict = await this.checkReservationConflict(
+            field.id_field,
+            this.formatDateForApi(this.selectedDate),
+            start.trim(),
+            end.trim()
+        );
+
+        if (hasConflict) {
+            Swal.fire({
+                title: 'Time Slot Unavailable',
+                text: 'Sorry, this time slot was just booked by someone else. Please select another time.',
+                icon: 'error',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ef4444'
+            });
+            // Refresh search results to show updated availability
+            this.handleSearch();
+            return;
+        }
+
+        // Prepare reservation data before payment
         this.pendingReservation = {
             fieldId: field.id_field,
             fieldName: field.name,
@@ -324,6 +346,70 @@ export default {
 
         // Show payment modal
         this.showPaymentModal = true;
+    },
+
+    async checkReservationConflict(fieldId, date, startTime, finishTime) {
+        try {
+            // Normalize time format to HH:MM for comparison
+            const normalizeTime = (time) => {
+                if (!time) return '';
+                return time.substring(0, 5);
+            };
+
+            const newStart = normalizeTime(startTime);
+            const newFinish = normalizeTime(finishTime);
+            
+            // Get all reservations to check for conflicts
+            const response = await Api.get('/reservations');
+            const reservations = response.data;
+
+            // Filter reservations for the same field and date
+            const sameFieldAndDate = reservations.filter(r => {
+                // Normalize both dates to YYYY-MM-DD format for comparison
+                let reservationDate;
+                if (typeof r.date === 'string') {
+                    // If it's a string, extract just the date part
+                    reservationDate = r.date.substring(0, 10);
+                } else {
+                    // If it's a Date object, convert to YYYY-MM-DD
+                    const d = new Date(r.date);
+                    reservationDate = d.toISOString().substring(0, 10);
+                }
+                
+                return r.id_field === fieldId && reservationDate === date;
+            });
+
+            // Check if there's any conflict with existing reservations
+            const conflict = sameFieldAndDate.find(reservation => {
+                const existingStart = normalizeTime(reservation.start_time);
+                const existingFinish = normalizeTime(reservation.finish_time);
+
+                // Check for time overlaps
+                // New booking starts during an existing booking
+                if (newStart >= existingStart && newStart < existingFinish) {
+                    return true;
+                }
+
+                // New booking ends during an existing booking
+                if (newFinish > existingStart && newFinish <= existingFinish) {
+                    return true;
+                }
+
+                // New booking completely surrounds an existing booking
+                if (newStart <= existingStart && newFinish >= existingFinish) {
+                    return true;
+                }
+
+                return false;
+            });
+
+            return !!conflict;
+        } catch (error) {
+            console.error('Error checking for reservation conflicts:', error);
+            // In case of error, return false to allow the request to proceed
+            // The server will handle the validation
+            return false;
+        }
     },
 
     closePaymentModal() {
