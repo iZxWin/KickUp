@@ -4,11 +4,16 @@ const Reservation = require("../../models/Reservation");
 // create new payment
 exports.createPayment = async (req, res) => {
     try{
+        // Check if id_reservation is provided
+        if (req.body.id_reservation === undefined || req.body.id_reservation === null) {
+            return res.status(404).json({ message: "Reservation not found" });
+        }
+        
         // Parse id_reservation to ensure it's a number
         const idReservation = parseInt(req.body.id_reservation, 10);
         
         if (isNaN(idReservation)) {
-            return res.status(400).json({ message: "Invalid reservation ID" });
+            return res.status(404).json({ message: "Reservation not found" });
         }
         
         // Validation if reservation exists
