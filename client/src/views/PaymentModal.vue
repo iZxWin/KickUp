@@ -146,7 +146,9 @@ export default {
   },
   computed: {
     isPaymentValid() {
-      return this.cardDetails.number.length >= 16 && 
+      // Remove spaces from card number for validation
+      const cardNumberDigits = this.cardDetails.number.replace(/\s/g, '');
+      return cardNumberDigits.length >= 16 && 
              this.cardDetails.expiry.length === 5 && 
              this.cardDetails.cvv.length >= 3 && 
              this.cardDetails.name.trim().length > 0;
@@ -183,23 +185,17 @@ export default {
       this.cardDetails.expiry = value;
     },
 
-    async processPayment() {
+    processPayment() {
       this.isProcessing = true;
       
-      try {
-        // Emit success event with payment method
-        this.$emit('payment-success', {
-          method: this.selectedPaymentMethod,
-          amount: this.reservationData.totalAmount
-        });
-        
-        this.closeModal();
-      } catch (error) {
-        console.error('Payment failed:', error);
-        alert('Payment failed. Please try again.');
-      } finally {
-        this.isProcessing = false;
-      }
+      // Emit success event with payment method and reservation data
+      // The actual API call is handled by the parent component
+      // Don't close modal here - let parent close it after successful payment
+      this.$emit('payment-success', {
+        method: this.selectedPaymentMethod,
+        amount: this.reservationData.totalAmount,
+        reservationData: { ...this.reservationData }
+      });
     }
   }
     

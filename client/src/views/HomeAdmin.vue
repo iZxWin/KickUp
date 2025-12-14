@@ -372,7 +372,6 @@ export default {
           }));
         })
         .catch(err => {
-          console.error("Error updating price:", err);
           alert("Failed to update price.");
         });
     },
@@ -393,7 +392,6 @@ export default {
         }
         
       } catch (err) {
-        console.error("Error updating user role:", err);
         alert("Failed to update user role.");
       }
     }
