@@ -60,6 +60,7 @@
 
 <script>
 import { Api } from "@/Api";
+import Swal from "sweetalert2";
 
 export default {
   name: "Reservations",
@@ -75,10 +76,26 @@ export default {
 
   computed: {
     sortedReservations() {
+      if (!this.reservations || this.reservations.length === 0) {
+        return [];
+      }
+      
       return [...this.reservations].sort((a, b) => {
-        const dateA = new Date(`${a.date} ${a.start_time}`);
-        const dateB = new Date(`${b.date} ${b.start_time}`);
-        return dateB - dateA;
+
+        const dateA = new Date(a.date);
+        const dateB = new Date(b.date);
+        
+        // If dates are the same, sort by start time
+        if (dateA.getTime() === dateB.getTime()) {
+          const timeA = a.start_time.split(':').map(Number);
+          const timeB = b.start_time.split(':').map(Number);
+          const minutesA = timeA[0] * 60 + timeA[1];
+          const minutesB = timeB[0] * 60 + timeB[1];
+          return minutesA - minutesB; // Ascending by time
+        }
+        
+        // Sort by date ascending (oldest first)
+        return dateA - dateB;
       });
     }
   },
@@ -107,10 +124,19 @@ export default {
       const payment = this.payments.find(p => p.id_reservation === id_reservation);
       return payment ? `${payment.amount} Kr` : "N/A";
     },
-    cancelReservation(reservation) {
-      if (!confirm("Are you sure you want to cancel this reservation?")) {
-        return;
-      }
+    async cancelReservation(reservation) {
+       const result = await Swal.fire({
+          title: 'Delete Reservation',
+          html: 'Are you sure you want to delete your reservation?',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, delete it!',
+          confirmButtonColor: '#22c55e',
+          cancelButtonText: 'Cancel',
+          cancelButtonColor: '#ef4444'
+        });
+        if (!result.isConfirmed) {
+          return;
+        }
 
       // Use HATEOAS link instead of hardcoded URL
       Api.delete(reservation._links.cancel.href)
@@ -126,7 +152,6 @@ export default {
           this.reservations = response.data;
         })
         .catch(err => {
-          console.error("Error canceling reservation:", err);
           alert("Failed to cancel reservation.");
         });
     }
@@ -152,11 +177,12 @@ export default {
       }
       
       // Fetch only the reservations for the current user
-      this.reservations = (await Api.get(`/reservations?user_id=${userId}`)).data;
+      const reservationsResponse = await Api.get(`/reservations?user_id=${userId}`);
+      this.reservations = reservationsResponse.data;
+      
       this.fields = (await Api.get("/fields")).data;
       this.payments = (await Api.get("/payments")).data;
     } catch (e) {
-      console.error("Reservations fetch error:", e);
       alert('Error loading reservations. Please try again.');
     } finally {
       this.loading = false;

@@ -158,7 +158,7 @@ export default {
         icon: 'success',
         title: message,
         showConfirmButton: false,
-        timer: 1500
+        timer: 2000
       });
     },
 
@@ -377,7 +377,6 @@ export default {
             this.handleSearch();
 
         } catch (error) {
-            console.error('Full error object:', error);
             
             // Close modal on error too
             this.closePaymentModal();
