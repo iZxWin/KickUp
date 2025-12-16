@@ -423,29 +423,19 @@
 
 @media (max-width: 900px) {
   .sidebar {
-    width: 60px; 
+    width: 60px;
     transition: width 0.3s ease;
   }
-
-  .sidebar-header {
-    padding: 20px 0;
-    justify-content: center; 
-  }
-
-  .sidebar-header h2,
-  .sidebar-header .banner-subtext {
-    display: none; 
-  }
-
-  .nav-item {
-    padding: 15px 0;
-    justify-content: center; 
-  }
-
-  .nav-item span:not(.badge) {
+  
+  .sidebar-header, .sidebar-header h2, .nav-item span:not(.badge) {
     display: none;
   }
 
+  .nav-item {
+    justify-content: center;
+    padding: 15px 0;
+  }
+  
   .nav-item .badge {
     position: absolute;
     top: 5px;
@@ -465,33 +455,78 @@
     align-items: center;
   }
 
+  .logout-btn-admin span {
+    display: none;
+  }
+
+  .logout-btn-admin i {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  
   .main-content {
     margin-left: 60px;
     padding: 15px;
   }
-
+  
   .admin-container {
     padding: 15px;
-    overflow: hidden;
   }
-
-  .table-container {
-    overflow-x: auto;
-    margin: 0 -10px;
-  }
-
-  .admin-table th, 
-  .admin-table td {
-    padding: 8px 4px; 
-    font-size: 0.75rem;
-  }
-
+  
   .section-title {
     font-size: 1.2rem;
     margin-bottom: 20px;
   }
+}
+
+@media (max-width: 768px) {
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table, 
+  .admin-table tbody, 
+  .admin-table tr, 
+  .admin-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-table tbody tr {
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .admin-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    position: relative;
+  }
+
+  .admin-table td:last-child {
+    border-bottom: none;
+  }
+
+  .admin-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #22c55e;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    text-align: left;
+    margin-right: 15px;
+  }
 
   .price-update-container {
+    justify-content: flex-end;
+    width: auto;
     flex-direction: column;
     gap: 4px;
   }
@@ -507,29 +542,19 @@
     padding: 6px;
     font-size: 0.8rem;
   }
-  
+
   .role-badge {
     padding: 4px 8px;
     font-size: 0.7rem;
   }
 
-  .logout-btn-admin span {
-    display: none;
-  }
-
-  .logout-btn-admin {
-    display: flex;          
+  .simple-loading td, .end-indicator td {
+    text-align: center;
     justify-content: center;
-    align-items: center;
-    padding: 0; 
-    width: 40px;
-    height: 40px;     
-    border-radius: 8px;
-    left: 10px;
+    padding: 20px;
   }
-
-  .logout-btn-admin i {
-    font-size: 1.2rem;
-    margin: 0;
+  
+  .simple-loading td::before, .end-indicator td::before {
+    display: none;
   }
 }

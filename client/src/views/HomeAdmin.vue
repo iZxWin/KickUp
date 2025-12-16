@@ -79,16 +79,16 @@
 
               <tbody>
                 <tr v-for="u in users" :key="u.id_user">
-                  <td>{{ u.id_user }}</td>
-                  <td>{{ u.email }}</td>
-                  <td>
+                  <td data-label="User ID">{{ u.id_user }}</td>
+                  <td data-label="Email">{{ u.email }}</td>
+                  <td data-label="Role">
                     <span :class="['role-badge', u.role]">
                       {{ u.role }}
                     </span>
                   </td>
-                  <td>{{ u.first_name }}</td>
-                  <td>{{ u.last_name }}</td>
-                  <td>
+                  <td data-label="First Name">{{ u.first_name }}</td>
+                  <td data-label="Last Name">{{ u.last_name }}</td>
+                  <td data-label="Actions">
                     <button 
                       @click="toggleUserRole(u.id_user, u.role)"
                       :class="['role-btn', u.role]"
