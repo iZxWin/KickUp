@@ -45,7 +45,7 @@
             <button 
               v-if="r._links && r._links.cancel"
               @click="cancelReservation(r)"
-              class="cancel-btn"
+              class="cancel-reservation-btn"
               title="Cancel reservation">
               <i class="fas fa-times"></i>
               Cancel
