@@ -79,16 +79,16 @@
 
               <tbody>
                 <tr v-for="u in users" :key="u.id_user">
-                  <td>{{ u.id_user }}</td>
-                  <td>{{ u.email }}</td>
-                  <td>
+                  <td data-label="User ID">{{ u.id_user }}</td>
+                  <td data-label="Email">{{ u.email }}</td>
+                  <td data-label="Role">
                     <span :class="['role-badge', u.role]">
                       {{ u.role }}
                     </span>
                   </td>
-                  <td>{{ u.first_name }}</td>
-                  <td>{{ u.last_name }}</td>
-                  <td>
+                  <td data-label="First Name">{{ u.first_name }}</td>
+                  <td data-label="Last Name">{{ u.last_name }}</td>
+                  <td data-label="Actions">
                     <button 
                       @click="toggleUserRole(u.id_user, u.role)"
                       :class="['role-btn', u.role]"
@@ -136,15 +136,15 @@
 
             <tbody>
               <tr v-for="f in fields" :key="f.id_field">
-                <td>{{ f.id_field }}</td>
-                <td>{{ f.location }}</td>
-                <td>{{ f.type }}</td>
-                <td>{{ f.size }}</td>
-                <td>
+                <td data-label="Field ID">{{ f.id_field }}</td>
+                <td data-label="Location">{{ f.location }}</td>
+                <td data-label="Type">{{ f.type }}</td>
+                <td data-label="Size">{{ f.size }}</td>
+                <td data-label="Price">
                   <span class="price-tag">{{ f.base_price }} Kr</span>
                 </td>
 
-                <td class="update-price-cell">
+                <td data-label="Update Price" class="update-price-cell">
                   <div class="price-update-container">
                     <input type="number" v-model="f.newPrice" placeholder="New price" class="price-input"/>
 
@@ -191,14 +191,14 @@
 
             <tbody>
               <tr v-for="r in reservations" :key="r.id_reservation">
-                <td>{{ r.id_reservation }}</td>
-                <td>{{ r.id_user }}</td>
-                <td>{{ getUserEmail(r.id_user) }}</td>
-                <td>{{ r.id_field }}</td>
-                <td>{{ formatDate(r.date) }}</td>
-                <td>{{ r.start_time }}</td>
-                <td>{{ r.finish_time }}</td>
-                <td>
+                <td data-label="Reservation ID">{{ r.id_reservation }}</td>
+                <td data-label="User ID">{{ r.id_user }}</td>
+                <td data-label="User Email">{{ getUserEmail(r.id_user) }}</td>
+                <td data-label="Field ID">{{ r.id_field }}</td>
+                <td data-label="Date">{{ formatDate(r.date) }}</td>
+                <td data-label="Start Time">{{ r.start_time }}</td>
+                <td data-label="Finish Time">{{ r.finish_time }}</td>
+                <td data-label="Total Amount">
                   <span class="price-tag">{{ r.total_amount }} Kr</span>
                 </td>
               </tr>
@@ -226,13 +226,13 @@
 
             <tbody>
               <tr v-for="p in payments" :key="p.id_payment">
-                <td>{{ p.id_payment }}</td>
-                <td>{{ getIdReservation(p.id_reservation) }}</td>
-                <td>{{ getUserEmailByPayment(p) }}</td>
-                <td>
+                <td data-label="Payment ID">{{ p.id_payment }}</td>
+                <td data-label="Reservation ID">{{ getIdReservation(p.id_reservation) }}</td>
+                <td data-label="User Email">{{ getUserEmailByPayment(p) }}</td>
+                <td data-label="Amount">
                   <span class="price-tag">{{ p.amount }} Kr</span>
                 </td>
-                <td>
+                <td data-label="Method">
                   <span class="method-badge">{{ p.method }}</span>
                 </td>
               </tr>
