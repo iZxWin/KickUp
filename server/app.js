@@ -85,6 +85,13 @@ app.use(function(err, req, res, next) {
     res.json(err_res);
 });
 
+const distPath = path.join(__dirname, '../client/dist');
+app.use(express.static(distPath));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
+});
+
 app.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
