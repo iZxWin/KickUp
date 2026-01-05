@@ -46,7 +46,7 @@
                             <h5 class="card-title">Omar Moussa</h5>
                             <p class="card-subtitle mb-2 text-muted">Backend Developer</p>
                             <p class="card-text">
-                                Expert in scalable system architecture and RESTful APIs, as well as database management.
+                                Skilled in scalable system architecture and RESTful APIs, as well as database management.
                             </p>
                             <div class="flags">
                             <span class="flag-icon flag-icon-eg"></span>
